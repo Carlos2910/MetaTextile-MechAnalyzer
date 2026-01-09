@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "metatextile-mechanalyzer"
+version = "0.1.0"
+description = "Mechanical analysis and plotting pipeline for MetaTextile test data"
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+  { name = "Carlos Aguilar Vega" },
+]
+dependencies = [
+  "numpy",
+  "pandas",
+  "matplotlib",
+  "seaborn",
+  "scipy",
+  "scikit-learn",
+  "plotly",
+  "openpyxl",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = [
+  "integration: runs end-to-end tests on the real example dataset (slower)"
+]
+addopts = "-m 'not integration'"

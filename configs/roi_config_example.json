@@ -1,0 +1,9 @@
+{
+  "mode": "per_type",
+  "roi_boundaries": {
+    "<sample_type_1>": {
+      "em_start": 0.01,
+      "em_end": 0.02
+    }
+  }
+}

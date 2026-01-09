@@ -1,0 +1,68 @@
+{
+  "data_folder": "data/example/output",
+  "palettes": {},
+  "type_groups": [
+    {
+      "types": ["W6_100"],
+      "palette_name": "gray",
+      "description": "Woven architected textiles 1x1",
+      "material": "Nitinol"
+    },
+    {
+      "types": [ "AW6-2x2_100"],
+      "palette_name": "blue",
+      "description": "Woven architected textiles 2x2",
+      "material": "Nitinol"
+    },
+    {
+      "types": ["AW6-3x3_100"],
+      "palette_name": "pink",
+      "description": "Woven architected textiles 3x3",
+      "material": "Nitinol"
+    },
+    {
+      "types": ["AW6-4x4_100"],
+      "palette_name": "orange",
+      "description": "Woven architected textiles 4x4",
+      "material": "Nitinol"
+    },
+    {
+      "types": ["AL6-4x4"],
+      "palette_name": "purple",
+      "description": "Straight architected lattice",
+      "material": "Nitinol"
+    }
+  ],
+  "representative_color_mapping": {
+    "W6_100": "gray",
+    "AW6-2x2_100": "blue",
+    "AW6-3x3_100": "pink",
+    "AW6-4x4_100": "orange",
+    "AL6-4x4": "purple"
+  },
+  "column_mappings": {
+    "strain": "(mm/mm)",
+    "load": "(N normalized)",
+    "load_log": "(N normalized log)",
+    "displacement": "(mm)"
+  },
+  "test_types": [
+    "Breakage",
+    "Cycle",
+    "MultiCycles"
+  ],
+  "plot_types": {
+    "breakage_shared_linear": true,
+    "breakage_shared_log": true,
+    "breakage_individual": true,
+    "cycle_per_type": true,
+    "multicycle_individual": true
+  },
+  "font_config": {
+    "family": "Helvetica",
+    "title_size": 14,
+    "label_size": 12,
+    "tick_size": 10,
+    "legend_size": 10
+  }
+}

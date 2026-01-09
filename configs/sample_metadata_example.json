@@ -1,0 +1,24 @@
+{
+  "samples": {
+    "<sample_type_1>": {
+      "sample_id": "<sample_type_1>",
+      "material_name": "<material_name>",
+      "architecture_type": "<architecture_type>",
+      "fabrication_type": "<fabrication_type>",
+      "height": 0.0,
+      "diameter": 0.0,
+      "equivalent_area": 0.0,
+      "volume": 0.0,
+      "mass": 0.0,
+      "num_fibers": 0,
+      "fiber_radius": 0.0,
+      "fiber_gap": null,
+      "braid_angle": null,
+      "unit_cells_x": 0,
+      "unit_cells_y": 0,
+      "total_unit_cells": 0,
+      "notes": "Fill in geometric + architectural fields used by analyses",
+      "custom_properties": {}
+    }
+  }
+}

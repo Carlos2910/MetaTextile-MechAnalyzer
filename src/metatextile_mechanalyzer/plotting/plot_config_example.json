@@ -1,0 +1,69 @@
+{
+  "data_folder": "YourDataFolder",
+  "type_groups": [
+    {
+      "types": [
+        "W6",
+        "L6"
+      ],
+      "palette_name": "gray",
+      "description": "6mm samples share gray palette"
+    },
+    {
+      "types": [
+        "W9"
+      ],
+      "palette_name": "pink",
+      "description": "W9 samples use pink palette"
+    },
+    {
+      "types": [
+        "L9",
+        "W12"
+      ],
+      "palette_name": "blue",
+      "description": "L9 and W12 samples share blue palette"
+    }
+  ],
+  "representative_color_mapping": {
+    "W6": "gray",
+    "L6": "teal",
+    "W9": "pink",
+    "L9": "purple",
+    "W12": "blue"
+  },
+  "column_mappings": {
+    "strain": "(mm/mm)",
+    "load": "(N normalized)",
+    "load_log": "(N normalized log)",
+    "displacement": "(mm)",
+    "elastic_modulus": "elastic_modulus 1 (N/mm2)",
+    "energy_absorption": "Total Energy Absorption (N*m)",
+    "type_column": "Type",
+    "sample_column": "Sample",
+    "test_type_column": "Test type"
+  },
+  "test_types": [
+    "Breakage",
+    "Cycle",
+    "MultiCycles"
+  ],
+  "plot_types": {
+    "breakage_shared_linear": true,
+    "breakage_shared_log": true,
+    "breakage_individual": true,
+    "cycle_per_type": true,
+    "multicycle_individual": true,
+    "stats_bar": true,
+    "stats_violin": true,
+    "stats_box": true,
+    "stats_log_scale": true
+  },
+  "font_config": {
+    "family": "Helvetica",
+    "title_size": 14,
+    "label_size": 12,
+    "tick_size": 10,
+    "legend_size": 10
+  }
+}

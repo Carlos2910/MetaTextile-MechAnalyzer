@@ -1,0 +1,35 @@
+{
+  "data_folder": "data/<case>/output",
+  "type_groups": [
+    {
+      "types": ["W6", "L6"],
+      "palette_name": "gray",
+      "description": "Example: 6mm samples share gray palette"
+    }
+  ],
+  "representative_color_mapping": {
+    "W6": "gray",
+    "L6": "teal"
+  },
+  "column_mappings": {
+    "strain": "(mm/mm)",
+    "load": "(N normalized)",
+    "load_log": "(N normalized log)",
+    "displacement": "(mm)",
+    "type_column": "Type",
+    "sample_column": "Sample",
+    "test_type_column": "Test type"
+  },
+  "test_types": ["Breakage", "Cycle", "MultiCycles"],
+  "plot_types": {
+    "breakage_shared_linear": true,
+    "breakage_shared_log": true,
+    "breakage_individual": true,
+    "cycle_per_type": true,
+    "multicycle_individual": true,
+    "stats_bar": false,
+    "stats_violin": false,
+    "stats_box": false,
+    "stats_log_scale": false
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "data_folder": "data/<case>/output/csvs",
+  "output_folder": "results_analysis_2",
+  "material_config_path": "configs/material_properties.json",
+  "sample_metadata_path": "configs/<case>/sample_metadata.json",
+  "sample_materials": {
+    "<sample_type_1>": "<material_name>"
+  },
+  "column_mappings": {
+    "strain": "(mm/mm)",
+    "load": "(N normalized)",
+    "stress": "(N/mm2)",
+    "displacement": "(mm)",
+    "time": "(s)"
+  },
+  "test_types": [
+    "Breakage",
+    "Cycle",
+    "MultiCycles"
+  ],
+  "generate_diagnostic_plots": true,
+  "export_formats": [
+    "excel",
+    "json"
+  ],
+  "plot_format": "png",
+  "plot_dpi": 300,
+  "diagnostic_plot_format": "png",
+  "diagnostic_plot_dpi": 300,
+  "font_config": {
+    "family": "Helvetica",
+    "title_size": 14,
+    "label_size": 14,
+    "tick_size": 12,
+    "legend_size": 12
+  }
+}

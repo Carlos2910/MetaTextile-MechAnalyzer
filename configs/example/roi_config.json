@@ -1,0 +1,25 @@
+{
+  "mode": "per_type",
+  "roi_boundaries": {
+    "W6_100": {
+      "em_start": 0.036,
+      "em_end": 0.04
+    },
+    "AW6-2x2_100": {
+      "em_start": 0.063,
+      "em_end": 0.068
+    },
+    "AW6-3x3_100": {
+      "em_start": 0.06,
+      "em_end": 0.065
+    },
+    "AW6-4x4_100": {
+      "em_start": 0.06,
+      "em_end": 0.065
+    },
+    "AL6-4x4": {
+      "em_start": 0.015,
+      "em_end": 0.018
+    }
+  }
+}

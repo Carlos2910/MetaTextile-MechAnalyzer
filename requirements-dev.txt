@@ -1,0 +1,5 @@
+# Development/test requirements.
+# Source of truth is pyproject.toml ([project.optional-dependencies].dev). Keep in sync.
+
+-r requirements.txt
+pytest

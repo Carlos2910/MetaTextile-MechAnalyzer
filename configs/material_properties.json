@@ -1,0 +1,30 @@
+{
+  "materials": {
+    "Nitinol": {
+      "name": "Nitinol",
+      "density_solid": 6.45,
+      "elastic_modulus_solid": 49480.19178,
+      "yield_strength": 0,
+      "ultimate_strength": 0,
+      "poisson_ratio": 0.33,
+      "thermal_expansion": 1.1e-05,
+      "description": "Nickel-Titanium shape memory alloy (austenite phase)",
+      "custom_properties": {
+        "martensite_modulus": 28.0,
+        "transformation_stress": 400.0,
+        "austenite_finish_temp": 283.15
+      }
+    },
+    "SS316L": {
+      "name": "SS316L",
+      "density_solid": 8.0,
+      "elastic_modulus_solid": 193.0,
+      "yield_strength": 170.0,
+      "ultimate_strength": 485.0,
+      "poisson_ratio": 0.27,
+      "thermal_expansion": 1.59e-05,
+      "description": "Stainless Steel 316L (annealed)",
+      "custom_properties": {}
+    }
+  }
+}

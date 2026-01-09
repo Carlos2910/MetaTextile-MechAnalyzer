@@ -1,0 +1,2234 @@
+{
+  "samples": {
+    "AL6-4x4": {
+      "sample_id": "AL6-4x4",
+      "material_name": "Nitinol",
+      "architecture_type": "architected",
+      "fabrication_type": "lattice",
+      "height": 15.879999999999999,
+      "diameter": 5.0,
+      "equivalent_area": 131.13375,
+      "volume": 528.611856,
+      "mass": 3,
+      "num_fibers": 6,
+      "fiber_radius": 0.2,
+      "fiber_gap": null,
+      "braid_angle": null,
+      "effective_modulus": 251.94128322110618,
+      "effective_modulus_std": 39.19063348412825,
+      "supplementary_info": {
+        "e_init_individual_values": [
+          193.1379036101575,
+          251.94128322110618,
+          288.25258906900876
+        ],
+        "e_init_n_samples": 3,
+        "e_init_extraction_method": "roi_linear_fit",
+        "e_init_roi": [
+          0.015,
+          0.018
+        ],
+        "e_init_median_r_squared": 0.9994498146946944,
+        "modulus_features_filtered_description": "Aggregated modulus_features_filtered from tangent modulus analysis",
+        "modulus_features_raw_description": "Aggregated modulus_features_raw from tangent modulus analysis",
+        "ultimate_strength_std_description": "Standard deviation of ultimate strength across tests (MPa)",
+        "ultimate_strength_description": "Ultimate strength (maximum stress) from breakage tests (MPa)",
+        "modulus_features_description": "Aggregated modulus_features from tangent modulus analysis",
+        "stiffness_contrast_ratio_description": "Ratio of densification modulus to effective modulus (E_densif / E_eff)",
+        "safe_operating_range_description": "Safe operating strain range (jamming_strain - yield_strain)",
+        "effective_modulus_strain_description": "Effective modulus strain range: em_start + (em_end - em_start)/2",
+        "energy_and_recovery_features_description": "Energy and recovery analysis features including SEA at various strain levels"
+      },
+      "relative_density": null,
+      "test_types": [],
+      "notes": "Auto-generated from sample type: AL6-4x4",
+      "custom_properties": {},
+      "unit_cells_x": 4,
+      "unit_cells_y": 4,
+      "total_unit_cells": 16,
+      "modulus_features_filtered": {
+        "yield_stress": 10.327569834789438,
+        "yield_stress_std": NaN,
+        "yield_strain": 0.21868751619719476,
+        "yield_strain_std": NaN,
+        "yield_modulus": -85.58626530153002,
+        "yield_modulus_std": NaN,
+        "plateau_modulus": -24.64000632349824,
+        "plateau_modulus_std": NaN,
+        "plateau_start_strain": 0.21770969773299745,
+        "plateau_start_strain_std": NaN,
+        "plateau_end_strain": 0.4941867128463475,
+        "plateau_end_strain_std": NaN,
+        "jamming_strain": 0.0034578085642317,
+        "jamming_strain_std": NaN,
+        "jamming_modulus": 31.008390240911783,
+        "jamming_modulus_std": NaN,
+        "densification_modulus": 50.103769838316076,
+        "densification_modulus_std": NaN
+      },
+      "modulus_features_raw": {
+        "yield_stress": 10.327569834789438,
+        "yield_stress_std": NaN,
+        "yield_strain": 0.21868751619719476,
+        "yield_strain_std": NaN,
+        "yield_modulus": -85.27622994915416,
+        "yield_modulus_std": NaN,
+        "plateau_modulus": -23.67983677506747,
+        "plateau_modulus_std": NaN,
+        "plateau_start_strain": 0.21770969773299745,
+        "plateau_start_strain_std": NaN,
+        "plateau_end_strain": 0.4941867128463475,
+        "plateau_end_strain_std": NaN,
+        "jamming_strain": 0.0034578085642317,
+        "jamming_strain_std": NaN,
+        "jamming_modulus": 32.78795730163045,
+        "jamming_modulus_std": NaN,
+        "densification_modulus": 50.02900346284397,
+        "densification_modulus_std": NaN
+      },
+      "ultimate_strength_std": 0.0,
+      "ultimate_strength": 14.134151336327974,
+      "modulus_features": {
+        "yield_stress": 7.8122990471273335,
+        "yield_stress_std": 0.0,
+        "yield_strain": 0.0503709068010075,
+        "yield_strain_std": 0.0,
+        "yield_modulus": 143.11873085449216,
+        "yield_modulus_std": 0.0,
+        "ultimate_strength_strain": 0.1579546599496221,
+        "ultimate_strength_strain_std": 0.0,
+        "jamming_strain": 0.1579546599496221,
+        "jamming_strain_std": 0.0,
+        "effective_modulus": 194.74903556181613,
+        "effective_modulus_std": 0.0,
+        "fabrication_type": "lattice"
+      },
+      "stiffness_contrast_ratio": 0.0,
+      "safe_operating_range": 0.1075837531486146,
+      "effective_modulus_strain": 0.0165,
+      "multicycle_analysis_results": {
+        "cycle_counts": 10,
+        "SEA_dissipation_per_cycle": [
+          0.24488398940634967,
+          0.2211086298790933,
+          0.21524583164699312,
+          0.21287922801680217,
+          0.21040641059288545,
+          0.20826149617959216,
+          0.2067221035833483,
+          0.20555637937135998,
+          0.2045141205491075,
+          0.20337080871439256
+        ],
+        "ED_dissipation_per_cycle": [
+          0.3561545057610098,
+          0.32157608582327557,
+          0.31304934623612646,
+          0.3096074039993716,
+          0.30601098648923786,
+          0.30289146473276035,
+          0.30065260211615413,
+          0.2989571955214601,
+          0.29744135458545556,
+          0.29577854411585003
+        ],
+        "sdc_per_cycle": [
+          159.0265923753464,
+          170.33365662302234,
+          173.88634739770694,
+          175.55276236667174,
+          176.6470248167268,
+          177.68018288797055,
+          178.84041641965825,
+          179.2376908191543,
+          180.1306444496568,
+          180.51803602478734
+        ],
+        "secant_modulus_per_cycle": [
+          173.29958340284227,
+          206.64807416327824,
+          216.23936257851693,
+          219.935642455673,
+          225.54049271043553,
+          227.35649810630088,
+          229.17983951285905,
+          230.44786024007678,
+          231.38166637262574,
+          231.56018861347587
+        ],
+        "recovery_ratio_per_cycle": [
+          99.24138588684043,
+          99.8246026700572,
+          99.94405594405595,
+          99.91519389701207,
+          99.95746980292434,
+          99.97310870947236,
+          99.97685950413224,
+          99.98645899554991,
+          99.98633184996821,
+          99.94144945963129
+        ],
+        "recovery_ratio_deformation_per_cycle": [
+          84.70912352639687,
+          95.82134310726065,
+          98.60887160517261,
+          97.86556584905361,
+          98.90498404124703,
+          99.29995862639646,
+          99.39311080729598,
+          99.643174241536,
+          99.63816287719408,
+          98.44522848895122
+        ],
+        "deformation_ratio_per_cycle": [
+          4.96122059758423,
+          4.19745708836618,
+          4.02148760330578,
+          3.97323585505404,
+          3.88397965670693,
+          3.8413858868404303,
+          3.8129688493324903,
+          3.7948506039415104,
+          3.77743165924985,
+          3.76586141131596
+        ]
+      },
+      "energy_and_recovery_features": {
+        "strain_SEA_full_percent": [
+          0.0315598236775818,
+          0.0632134760705289,
+          0.0947619647355163,
+          0.1263948362720403,
+          0.1579546599496221
+        ],
+        "SEA_full_percent": [
+          0.038070168377884114,
+          0.19740613033368548,
+          0.4277384543868497,
+          0.7042558006813068,
+          1.008653378812057
+        ],
+        "SEA_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_full_key": [
+          0.0157833753148614,
+          0.0789918136020151,
+          0.1579546599496221
+        ],
+        "SEA_full_key": [
+          0.004952071288826,
+          0.3062129668707816,
+          1.008653378812057
+        ],
+        "SEA_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_sampled_percent": [
+          0.031278967254408,
+          0.0625497481108312,
+          0.0954275818639798,
+          0.1266920654911838,
+          0.1579546599496221
+        ],
+        "SEA_sampled_percent": [
+          0.03720619486669736,
+          0.19314496458113914,
+          0.4331227509004409,
+          0.7070238073534534,
+          1.0086485325047088
+        ],
+        "SEA_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_sampled_key": [
+          0.0156064231738035,
+          0.0782285894206549,
+          0.1579546599496221
+        ],
+        "SEA_sampled_key": [
+          0.00479288128087089,
+          0.300619076106078,
+          1.0086485325047088
+        ],
+        "SEA_sampled_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_full_percent": [
+          0.0315598236775818,
+          0.0632134760705289,
+          0.0947619647355163,
+          0.1263948362720403,
+          0.1579546599496221
+        ],
+        "energy_density_full_percent": [
+          0.05484550926521829,
+          0.2843916959536387,
+          0.6162182717529654,
+          1.0145809616063786,
+          1.4531091032727683
+        ],
+        "energy_density_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_full_key": [
+          0.0157833753148614,
+          0.0789918136020151,
+          0.1579546599496221
+        ],
+        "energy_density_full_key": [
+          0.007134165235557665,
+          0.44114346815964584,
+          1.4531091032727683
+        ],
+        "energy_density_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_sampled_percent": [
+          0.031278967254408,
+          0.0625497481108312,
+          0.0954275818639798,
+          0.1266920654911838,
+          0.1579546599496221
+        ],
+        "energy_density_sampled_percent": [
+          0.05360083215367124,
+          0.2782528787190485,
+          0.6239751190931627,
+          1.0185686701469998,
+          1.4531021214755793
+        ],
+        "energy_density_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_sampled_key": [
+          0.0156064231738035,
+          0.0782285894206549,
+          0.1579546599496221
+        ],
+        "energy_density_sampled_key": [
+          0.006904829316431497,
+          0.43308467039655535,
+          1.4531021214755793
+        ],
+        "energy_density_sampled_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_full_percent": [
+          0.0315598236775818,
+          0.0632134760705289,
+          0.0947619647355163,
+          0.1263948362720403,
+          0.1579546599496221
+        ],
+        "efficiency_full_percent": [
+          0.3771486955955016,
+          0.48621683236280683,
+          0.5588287628953805,
+          0.5977548912920763,
+          0.6508726813043362
+        ],
+        "efficiency_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_full_key": [
+          0.0157833753148614,
+          0.0789918136020151,
+          0.1579546599496221
+        ],
+        "efficiency_full_key": [
+          0.3074473423986218,
+          0.5288784129455714,
+          0.6508726813043362
+        ],
+        "efficiency_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_sampled_percent": [
+          0.031278967254408,
+          0.0625497481108312,
+          0.0954275818639798,
+          0.1266920654911838,
+          0.1579546599496221
+        ],
+        "efficiency_sampled_percent": [
+          0.3766347372638408,
+          0.48403306126441514,
+          0.5599900682954542,
+          0.5981465657861614,
+          0.6508695540367094
+        ],
+        "efficiency_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_sampled_key": [
+          0.0156064231738035,
+          0.0782285894206549,
+          0.1579546599496221
+        ],
+        "efficiency_sampled_key": [
+          0.30861131479044684,
+          0.5270399372208192,
+          0.6508695540367094
+        ],
+        "efficiency_sampled_key_std": [
+          null,
+          null,
+          null
+        ]
+      }
+    },
+    "AW6-2x2_100": {
+      "sample_id": "AW6-2x2_100",
+      "material_name": "Nitinol",
+      "architecture_type": "architected",
+      "fabrication_type": "braided",
+      "height": 15.74,
+      "diameter": 5.0,
+      "equivalent_area": 34.421996,
+      "volume": 140.29456,
+      "mass": 0.85,
+      "num_fibers": 6,
+      "fiber_radius": 0.2,
+      "fiber_gap": 100.0,
+      "braid_angle": null,
+      "effective_modulus": 10.40850830517677,
+      "effective_modulus_std": 1.3991335526735986,
+      "supplementary_info": {
+        "e_init_individual_values": [
+          10.505040093748898,
+          8.107571944466052,
+          10.311976516604641,
+          12.03098503870677
+        ],
+        "e_init_n_samples": 4,
+        "e_init_extraction_method": "roi_linear_fit",
+        "e_init_roi": [
+          0.063,
+          0.068
+        ],
+        "e_init_median_r_squared": 0.9952998964197579,
+        "modulus_features_filtered_description": "Aggregated modulus_features_filtered from tangent modulus analysis",
+        "modulus_features_raw_description": "Aggregated modulus_features_raw from tangent modulus analysis",
+        "ultimate_strength_std_description": "Standard deviation of ultimate strength across tests (MPa)",
+        "ultimate_strength_description": "Ultimate strength (maximum stress) from breakage tests (MPa)",
+        "modulus_features_description": "Aggregated modulus_features from tangent modulus analysis",
+        "stiffness_contrast_ratio_description": "Ratio of densification modulus to effective modulus (E_densif / E_eff)",
+        "safe_operating_range_description": "Safe operating strain range (jamming_strain - yield_strain)",
+        "effective_modulus_strain_description": "Effective modulus strain range: em_start + (em_end - em_start)/2",
+        "energy_and_recovery_features_description": "Energy and recovery analysis features including SEA at various strain levels"
+      },
+      "relative_density": null,
+      "test_types": [],
+      "notes": "Auto-generated from sample type: AW6-2x2_100",
+      "custom_properties": {},
+      "unit_cells_x": 2,
+      "unit_cells_y": 2,
+      "total_unit_cells": 4,
+      "modulus_features_filtered": {
+        "yield_stress": 0.7499393551775166,
+        "yield_stress_std": NaN,
+        "yield_strain": 0.09377753067816509,
+        "yield_strain_std": NaN,
+        "yield_modulus": 8.137620420407869,
+        "yield_modulus_std": NaN,
+        "plateau_modulus": 6.876630847353459,
+        "plateau_modulus_std": NaN,
+        "plateau_start_strain": 0.00395298602287165,
+        "plateau_start_strain_std": NaN,
+        "plateau_end_strain": 0.20893964421855138,
+        "plateau_end_strain_std": NaN,
+        "jamming_strain": 0.3351134053367217,
+        "jamming_strain_std": NaN,
+        "jamming_modulus": 14.080422103007091,
+        "jamming_modulus_std": NaN,
+        "densification_modulus": 1606.9907553383953,
+        "densification_modulus_std": NaN
+      },
+      "modulus_features_raw": {
+        "yield_stress": 0.7499393551775166,
+        "yield_stress_std": NaN,
+        "yield_strain": 0.09377753067816509,
+        "yield_strain_std": NaN,
+        "yield_modulus": 7.944560573391645,
+        "yield_modulus_std": NaN,
+        "plateau_modulus": 5.290154904346716,
+        "plateau_modulus_std": NaN,
+        "plateau_start_strain": 0.0906734434561626,
+        "plateau_start_strain_std": NaN,
+        "plateau_end_strain": 0.40610927573062255,
+        "plateau_end_strain_std": NaN,
+        "jamming_strain": 0.05912897077509525,
+        "jamming_strain_std": NaN,
+        "jamming_modulus": 10.994149585003777,
+        "jamming_modulus_std": NaN,
+        "densification_modulus": 1605.2976153730456,
+        "densification_modulus_std": NaN
+      },
+      "ultimate_strength_std": 0.0,
+      "ultimate_strength": 305.153469420863,
+      "modulus_features": {
+        "yield_stress": 0.6341647805217825,
+        "yield_stress_std": 0.0,
+        "yield_strain": 0.0751804320203303,
+        "yield_strain_std": 0.0,
+        "yield_modulus": 8.479884072075187,
+        "yield_modulus_std": 0.0,
+        "plateau_start_strain": 0.110348792884371,
+        "plateau_start_strain_std": 0.0,
+        "plateau_middle_strain": 0.1813500635324015,
+        "plateau_middle_strain_std": 0.0,
+        "plateau_end_strain": 0.2838881829733163,
+        "plateau_end_strain_std": 0.0,
+        "jamming_strain": 0.6946283354510799,
+        "jamming_strain_std": 0.0,
+        "plateau_modulus": 3.3859050102694255,
+        "plateau_modulus_std": 0.0,
+        "densification_strain": 0.7491378653113088,
+        "densification_strain_std": 0.0,
+        "densification_modulus": 2771.4336736823843,
+        "densification_modulus_std": 0.0,
+        "success": 1.0,
+        "success_std": 0.0,
+        "max_strain": 0.7964066073697585,
+        "max_strain_std": 0.0,
+        "effective_modulus": 10.399405268473082,
+        "effective_modulus_std": 0.0,
+        "fabrication_type": "braided"
+      },
+      "stiffness_contrast_ratio": 266.26617305997496,
+      "safe_operating_range": 0.6194479034307496,
+      "effective_modulus_strain": 0.0655,
+      "multicycle_analysis_results": {
+        "cycle_counts": 10,
+        "SEA_dissipation_per_cycle": [
+          0.12430095125378006,
+          0.09893128859639172,
+          0.09330897339434546,
+          0.08860163483080469,
+          0.08717073479691194,
+          0.08460173084114046,
+          0.08361024962634436,
+          0.08264768466187267,
+          0.08289524186700736,
+          0.08122342874609648
+        ],
+        "ED_dissipation_per_cycle": [
+          0.1934106575344186,
+          0.15393579361343435,
+          0.14518754455238408,
+          0.13786298719680348,
+          0.13563652542294152,
+          0.13163918880337033,
+          0.13009645697587818,
+          0.12859871845642018,
+          0.12898391423601424,
+          0.1263825948436158
+        ],
+        "sdc_per_cycle": [
+          147.01186720067182,
+          162.17836779975693,
+          165.98505218560334,
+          167.40427441793705,
+          168.62064628205283,
+          171.1231700045364,
+          171.15619354626443,
+          172.31220500172347,
+          171.69250652608912,
+          171.46306369522358
+        ],
+        "secant_modulus_per_cycle": [
+          6.32264697008874,
+          7.965744666718805,
+          8.2521126439041,
+          8.303727355434038,
+          8.647933681089981,
+          8.81082659026558,
+          8.934242536864888,
+          9.11520080286916,
+          9.10735360466298,
+          9.305950734870573
+        ],
+        "recovery_ratio_per_cycle": [
+          96.01669817265281,
+          99.37561436672968,
+          99.67737870195337,
+          99.70529300567108,
+          99.70214240705734,
+          99.8112161310649,
+          99.80415879017013,
+          100.0,
+          99.78809073724007,
+          99.72173913043478
+        ],
+        "recovery_ratio_deformation_per_cycle": [
+          79.71218680899001,
+          96.01017889570257,
+          97.85255617117475,
+          97.99525926179936,
+          97.93232260491482,
+          98.66178907544632,
+          98.59300941162623,
+          100.0,
+          98.45805383744225,
+          97.94348303932343
+        ],
+        "deformation_ratio_per_cycle": [
+          19.63396345305608,
+          15.649464398235668,
+          15.02350346565848,
+          14.7005040957782,
+          14.405419029615633,
+          14.107183364839331,
+          13.919155639571517,
+          13.722936357908,
+          13.74297416509137,
+          13.530686830497801
+        ]
+      },
+      "energy_and_recovery_features": {
+        "strain_SEA_full_percent": [
+          0.1592357052096569,
+          0.3185819567979669,
+          0.4778208386277001,
+          0.6371632782719187,
+          0.7964066073697585
+        ],
+        "SEA_full_percent": [
+          0.063599041007332,
+          0.22184650103035647,
+          0.6083825046347909,
+          2.557248123976536,
+          15.01571102528154
+        ],
+        "SEA_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_full_key": [
+          0.0796632782719186,
+          0.398249047013977,
+          0.7964066073697585
+        ],
+        "SEA_full_key": [
+          0.015363027066165226,
+          0.3615742555543713,
+          15.01571102528154
+        ],
+        "SEA_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_sampled_percent": [
+          0.1577160101651842,
+          0.3154320203303684,
+          0.4809669631512071,
+          0.6386829733163912,
+          0.7964066073697585
+        ],
+        "SEA_sampled_percent": [
+          0.06232434033541699,
+          0.21760678952727758,
+          0.6223448842592441,
+          2.603213327731557,
+          15.049027213931879
+        ],
+        "SEA_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_sampled_key": [
+          0.0788996188055908,
+          0.4021543837357051,
+          0.7964066073697585
+        ],
+        "SEA_sampled_key": [
+          0.015015503822883459,
+          0.3703534520002896,
+          15.049027213931879
+        ],
+        "SEA_sampled_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_full_percent": [
+          0.1592357052096569,
+          0.3185819567979669,
+          0.4778208386277001,
+          0.6371632782719187,
+          0.7964066073697585
+        ],
+        "energy_density_full_percent": [
+          0.09977660326229551,
+          0.34804125923663654,
+          0.95445369671013,
+          4.011908473271491,
+          23.557220642652005
+        ],
+        "energy_density_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_full_key": [
+          0.0796632782719186,
+          0.398249047013977,
+          0.7964066073697585
+        ],
+        "energy_density_full_key": [
+          0.024102103305487857,
+          0.5672514942819538,
+          23.557220642652005
+        ],
+        "energy_density_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_sampled_percent": [
+          0.1577160101651842,
+          0.3154320203303684,
+          0.4809669631512071,
+          0.6386829733163912,
+          0.7964066073697585
+        ],
+        "energy_density_sampled_percent": [
+          0.09777680418977201,
+          0.34138983799051204,
+          0.9763584108429428,
+          4.084020439525923,
+          23.609488351166572
+        ],
+        "energy_density_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_sampled_key": [
+          0.0788996188055908,
+          0.4021543837357051,
+          0.7964066073697585
+        ],
+        "energy_density_sampled_key": [
+          0.023556895575620455,
+          0.5810246327895795,
+          23.609488351166572
+        ],
+        "energy_density_sampled_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_full_percent": [
+          0.1592357052096569,
+          0.3185819567979669,
+          0.4778208386277001,
+          0.6371632782719187,
+          0.7964066073697585
+        ],
+        "efficiency_full_percent": [
+          0.5254734254588144,
+          0.514705425562447,
+          0.2940154528117297,
+          0.15037556654503015,
+          0.09693282795171919
+        ],
+        "efficiency_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_full_key": [
+          0.0796632782719186,
+          0.398249047013977,
+          0.7964066073697585
+        ],
+        "efficiency_full_key": [
+          0.46309689692219325,
+          0.4050103265556833,
+          0.09693282795171919
+        ],
+        "efficiency_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_sampled_percent": [
+          0.1577160101651842,
+          0.3154320203303684,
+          0.4809669631512071,
+          0.6386829733163912,
+          0.7964066073697585
+        ],
+        "efficiency_sampled_percent": [
+          0.5233909905032406,
+          0.5190603241640063,
+          0.2894541869710249,
+          0.14952194092195056,
+          0.09714789817896408
+        ],
+        "efficiency_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_sampled_key": [
+          0.0788996188055908,
+          0.4021543837357051,
+          0.7964066073697585
+        ],
+        "efficiency_sampled_key": [
+          0.46347989802757883,
+          0.40063884265568145,
+          0.09714789817896408
+        ],
+        "efficiency_sampled_key_std": [
+          null,
+          null,
+          null
+        ]
+      },
+      "cooperative_gain_factor": 1.5893660164651604,
+      "friction_features": {
+        "cs": 240,
+        "cs_density": 1.7106864300369167,
+        "psi_firstCycle": 0.0008058777397267441,
+        "psi_lastCycle": 0.0005265941451817325,
+        "lambda_value": 0.9290808581622184
+      },
+      "friction_analysis_results": {
+        "stiffness_contrast_ratio": 266.26617305997496,
+        "cooperative_gain_factor": 1.5893660164651604,
+        "yield_stress": 0.6341647805217825,
+        "plateau_modulus": 3.3859050102694255,
+        "SEA_dissipation_firstCycle": 0.12430095125378006,
+        "SEA_dissipation_lastCycle": 0.08122342874609648,
+        "ED_dissipation_firstCycle": 0.1934106575344186,
+        "ED_dissipation_lastCycle": 0.1263825948436158,
+        "sdc_firstCycle": 147.01186720067182,
+        "sdc_lastCycle": 171.46306369522358,
+        "cs": 240,
+        "cs_density": 1.7106864300369167,
+        "total_unit_cells": 4,
+        "psi_firstCycle": 0.0008058777397267441,
+        "psi_lastCycle": 0.0005265941451817325,
+        "lambda_value": 0.9290808581622184
+      }
+    },
+    "AW6-3x3_100": {
+      "sample_id": "AW6-3x3_100",
+      "material_name": "Nitinol",
+      "architecture_type": "architected",
+      "fabrication_type": "braided",
+      "height": 15.760000000000002,
+      "diameter": 5.0,
+      "equivalent_area": 74.991653,
+      "volume": 315.66276,
+      "mass": 1.93,
+      "num_fibers": 6,
+      "fiber_radius": 0.2,
+      "fiber_gap": 100.0,
+      "braid_angle": null,
+      "effective_modulus": 13.239888412531245,
+      "effective_modulus_std": 0.7782988670879911,
+      "supplementary_info": {
+        "e_init_individual_values": [
+          13.239888412531245,
+          13.269446758080537,
+          11.698474224761656,
+          14.027230032464976,
+          12.607044201655762
+        ],
+        "e_init_n_samples": 5,
+        "e_init_extraction_method": "roi_linear_fit",
+        "e_init_roi": [
+          0.078,
+          0.085
+        ],
+        "e_init_median_r_squared": 0.9915021447000426,
+        "modulus_features_filtered_description": "Aggregated modulus_features_filtered from tangent modulus analysis",
+        "modulus_features_raw_description": "Aggregated modulus_features_raw from tangent modulus analysis",
+        "ultimate_strength_std_description": "Standard deviation of ultimate strength across tests (MPa)",
+        "ultimate_strength_description": "Ultimate strength (maximum stress) from breakage tests (MPa)",
+        "modulus_features_description": "Aggregated modulus_features from tangent modulus analysis",
+        "stiffness_contrast_ratio_description": "Ratio of densification modulus to effective modulus (E_densif / E_eff)",
+        "safe_operating_range_description": "Safe operating strain range (jamming_strain - yield_strain)",
+        "effective_modulus_strain_description": "Effective modulus strain range: em_start + (em_end - em_start)/2"
+      },
+      "relative_density": null,
+      "test_types": [],
+      "notes": "Auto-generated from sample type: AW6-3x3_100",
+      "custom_properties": {},
+      "unit_cells_x": 3,
+      "unit_cells_y": 3,
+      "total_unit_cells": 9,
+      "modulus_features_filtered": {
+        "yield_stress": 0.8050247704813795,
+        "yield_stress_std": NaN,
+        "yield_strain": 0.09081741958055121,
+        "yield_strain_std": NaN,
+        "yield_modulus": 14.013782102920032,
+        "yield_modulus_std": NaN,
+        "plateau_modulus": 7.608013551617875,
+        "plateau_modulus_std": NaN,
+        "plateau_start_strain": 0.08957981366459625,
+        "plateau_start_strain_std": NaN,
+        "plateau_end_strain": 0.3761642857142856,
+        "plateau_end_strain_std": NaN,
+        "jamming_strain": 0.31886428571428566,
+        "jamming_strain_std": NaN,
+        "jamming_modulus": 18.966011546677983,
+        "jamming_modulus_std": NaN,
+        "densification_modulus": 731.5369485168366,
+        "densification_modulus_std": NaN
+      },
+      "modulus_features_raw": {
+        "yield_stress": 0.8050247704813795,
+        "yield_stress_std": NaN,
+        "yield_strain": 0.09081741958055121,
+        "yield_strain_std": NaN,
+        "yield_modulus": 12.620181031986787,
+        "yield_modulus_std": NaN,
+        "plateau_modulus": 7.604472579624691,
+        "plateau_modulus_std": NaN,
+        "plateau_start_strain": 0.08957981366459625,
+        "plateau_start_strain_std": NaN,
+        "plateau_end_strain": 0.3761642857142856,
+        "plateau_end_strain_std": NaN,
+        "jamming_strain": 0.3116903726708074,
+        "jamming_strain_std": NaN,
+        "jamming_modulus": 16.852941977277258,
+        "jamming_modulus_std": NaN,
+        "densification_modulus": 728.9514807583244,
+        "densification_modulus_std": NaN
+      },
+      "ultimate_strength_std": 0.0,
+      "ultimate_strength": 320.3291971657173,
+      "modulus_features": {
+        "yield_stress": 0.7118046533206994,
+        "yield_stress_std": 0.0,
+        "yield_strain": 0.0753851522842639,
+        "yield_strain_std": 0.0,
+        "yield_modulus": 11.54885957666685,
+        "yield_modulus_std": 0.0,
+        "plateau_start_strain": 0.0788978426395939,
+        "plateau_start_strain_std": 0.0,
+        "plateau_middle_strain": 0.1656129441624365,
+        "plateau_middle_strain_std": 0.0,
+        "plateau_end_strain": 0.2603102791878173,
+        "plateau_end_strain_std": 0.0,
+        "jamming_strain": 0.6749003807106598,
+        "jamming_strain_std": 0.0,
+        "plateau_modulus": 5.058694797985254,
+        "plateau_modulus_std": 0.0,
+        "densification_strain": 0.7494321065989847,
+        "densification_strain_std": 0.0,
+        "densification_modulus": 2470.4717564594102,
+        "densification_modulus_std": 0.0,
+        "success": 1.0,
+        "success_std": 0.0,
+        "max_strain": 0.7980672588832487,
+        "max_strain_std": 0.0,
+        "effective_modulus": 15.0212979106557,
+        "effective_modulus_std": 0.0,
+        "fabrication_type": "braided"
+      },
+      "stiffness_contrast_ratio": 186.59309500835116,
+      "safe_operating_range": 0.5995152284263959,
+      "effective_modulus_strain": 0.0625,
+      "multicycle_analysis_results": {
+        "cycle_counts": 10,
+        "SEA_dissipation_per_cycle": [
+          0.14584338013634743,
+          0.10827425684108546,
+          0.09893057277288632,
+          0.09314836334727372,
+          0.08886495447779778,
+          0.08626884171162125,
+          0.08410748375178473,
+          0.0827371600798952,
+          0.08119976742059827,
+          0.08026709542997862
+        ],
+        "ED_dissipation_per_cycle": [
+          0.2368109810675964,
+          0.17580868574858377,
+          0.16063702016522102,
+          0.15124824512766036,
+          0.14429312480786308,
+          0.14007772599753915,
+          0.13656825372372972,
+          0.13434321140218644,
+          0.13184689334103156,
+          0.1303324813128241
+        ],
+        "sdc_per_cycle": [
+          140.16353123349174,
+          156.08644280784642,
+          161.19199043467177,
+          164.34731580684414,
+          167.12458881010957,
+          167.71393741726433,
+          168.7220914896564,
+          169.74388622430052,
+          170.90119171066755,
+          171.3419986347525
+        ],
+        "secant_modulus_per_cycle": [
+          8.281393543502396,
+          10.161665754583002,
+          10.224744311823235,
+          10.187041242323112,
+          10.067254730267608,
+          9.977188107708725,
+          9.8941998213932,
+          9.900632926794122,
+          10.01070971441897,
+          9.91049404358819
+        ],
+        "recovery_ratio_per_cycle": [
+          96.00069400630915,
+          99.74611987381704,
+          100.0,
+          100.0,
+          100.0,
+          99.9186119873817,
+          100.0,
+          99.81646687697162,
+          100.0,
+          99.92100946372238
+        ],
+        "recovery_ratio_deformation_per_cycle": [
+          80.07956984516564,
+          98.41150161257855,
+          100.0,
+          100.0,
+          100.0,
+          99.47808777835317,
+          100.0,
+          98.81247372052107,
+          100.0,
+          99.4852248851829
+        ],
+        "deformation_ratio_per_cycle": [
+          20.07640378548895,
+          15.98239747634069,
+          15.644416403785488,
+          15.586687697160889,
+          15.57564668769717,
+          15.594195583596221,
+          15.471924290220821,
+          15.455078864353311,
+          15.248706624605681,
+          15.344668769716089
+        ]
+      },
+      "energy_and_recovery_features": {
+        "strain_SEA_full_percent": [
+          0.1593293147208122,
+          0.3186510152284264,
+          0.4780799492385787,
+          0.6374016497461928,
+          0.7967315989847716
+        ],
+        "SEA_full_percent": [
+          0.07067940279120948,
+          0.2471779051421384,
+          0.7032710447126073,
+          3.2448656196510903,
+          17.992044325571857
+        ],
+        "SEA_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_full_key": [
+          0.0796687817258883,
+          0.3984111675126904,
+          0.7967315989847716
+        ],
+        "SEA_full_key": [
+          0.015969407450980945,
+          0.4058484932710397,
+          17.992044325571857
+        ],
+        "SEA_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_sampled_percent": [
+          0.1578083756345177,
+          0.315517766497462,
+          0.4812176395939086,
+          0.6389270304568528,
+          0.7967315989847716
+        ],
+        "SEA_sampled_percent": [
+          0.06923924106721804,
+          0.24246960826371794,
+          0.7199210204564269,
+          3.3044487899397956,
+          17.990002117954077
+        ],
+        "SEA_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_sampled_key": [
+          0.0788978426395939,
+          0.4023153553299492,
+          0.7967315989847716
+        ],
+        "SEA_sampled_key": [
+          0.015671997231063634,
+          0.41642508766768577,
+          17.990002117954077
+        ],
+        "SEA_sampled_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_full_percent": [
+          0.1593293147208122,
+          0.3186510152284264,
+          0.4780799492385787,
+          0.6374016497461928,
+          0.7967315989847716
+        ],
+        "energy_density_full_percent": [
+          0.11541999216519977,
+          0.40364336352972585,
+          1.1484468637988605,
+          5.2988897699604545,
+          29.381142639644757
+        ],
+        "energy_density_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_full_key": [
+          0.0796687817258883,
+          0.3984111675126904,
+          0.7967315989847716
+        ],
+        "energy_density_full_key": [
+          0.02607816153059437,
+          0.6627536179384281,
+          29.381142639644757
+        ],
+        "energy_density_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_sampled_percent": [
+          0.1578083756345177,
+          0.315517766497462,
+          0.4812176395939086,
+          0.6389270304568528,
+          0.7967315989847716
+        ],
+        "energy_density_sampled_percent": [
+          0.11306819732348677,
+          0.3959546795941239,
+          1.1756363984300364,
+          5.396189531649388,
+          29.37780769936605
+        ],
+        "energy_density_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_sampled_key": [
+          0.0788978426395939,
+          0.4023153553299492,
+          0.7967315989847716
+        ],
+        "energy_density_sampled_key": [
+          0.02559248842220507,
+          0.6800252755103169,
+          29.37780769936605
+        ],
+        "energy_density_sampled_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_full_percent": [
+          0.1593293147208122,
+          0.3186510152284264,
+          0.4780799492385787,
+          0.6374016497461928,
+          0.7967315989847716
+        ],
+        "efficiency_full_percent": [
+          0.5128450719167972,
+          0.520954405745544,
+          0.28500952388511036,
+          0.1343538486589242,
+          0.11512247407541425
+        ],
+        "efficiency_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_full_key": [
+          0.0796687817258883,
+          0.3984111675126904,
+          0.7967315989847716
+        ],
+        "efficiency_full_key": [
+          0.4290483870533139,
+          0.38419198575040564,
+          0.11512247407541425
+        ],
+        "efficiency_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_sampled_percent": [
+          0.1578083756345177,
+          0.315517766497462,
+          0.4812176395939086,
+          0.6389270304568528,
+          0.7967315989847716
+        ],
+        "efficiency_sampled_percent": [
+          0.5108508630840215,
+          0.5254595826651313,
+          0.27985753336340274,
+          0.13448060524026553,
+          0.11510940696701458
+        ],
+        "efficiency_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_sampled_key": [
+          0.0788978426395939,
+          0.4023153553299492,
+          0.7967315989847716
+        ],
+        "efficiency_sampled_key": [
+          0.43277771021676625,
+          0.377164797436379,
+          0.11510940696701458
+        ],
+        "efficiency_sampled_key_std": [
+          null,
+          null,
+          null
+        ]
+      },
+      "cooperative_gain_factor": 1.9479702843886848,
+      "friction_features": {
+        "cs": 612,
+        "cs_density": 1.9387779540418388,
+        "psi_firstCycle": 0.00038694604749607255,
+        "psi_lastCycle": 0.0002129615707725884,
+        "lambda_value": 1.0047413012550934
+      },
+      "friction_analysis_results": {
+        "stiffness_contrast_ratio": 186.59309500835116,
+        "cooperative_gain_factor": 1.9479702843886848,
+        "yield_stress": 0.7118046533206994,
+        "plateau_modulus": 5.058694797985254,
+        "SEA_dissipation_firstCycle": 0.14584338013634743,
+        "SEA_dissipation_lastCycle": 0.08026709542997862,
+        "ED_dissipation_firstCycle": 0.2368109810675964,
+        "ED_dissipation_lastCycle": 0.1303324813128241,
+        "sdc_firstCycle": 140.16353123349174,
+        "sdc_lastCycle": 171.3419986347525,
+        "cs": 612,
+        "cs_density": 1.9387779540418388,
+        "total_unit_cells": 9,
+        "psi_firstCycle": 0.00038694604749607255,
+        "psi_lastCycle": 0.0002129615707725884,
+        "lambda_value": 1.0047413012550934
+      }
+    },
+    "AW6-4x4_100": {
+      "sample_id": "AW6-4x4_100",
+      "material_name": "Nitinol",
+      "architecture_type": "architected",
+      "fabrication_type": "braided",
+      "height": 15.85,
+      "diameter": 5.0,
+      "equivalent_area": 131.13375,
+      "volume": 561.17824,
+      "mass": 3.44,
+      "num_fibers": 6,
+      "fiber_radius": 0.2,
+      "fiber_gap": 100.0,
+      "braid_angle": null,
+      "effective_modulus": 15.383410709354935,
+      "effective_modulus_std": 2.303182789406781,
+      "supplementary_info": {
+        "e_init_individual_values": [
+          10.943115065919079,
+          17.963464775029973,
+          15.835203061882806,
+          15.383410709354935,
+          14.287855063419851
+        ],
+        "e_init_n_samples": 5,
+        "e_init_extraction_method": "roi_linear_fit",
+        "e_init_roi": [
+          0.0755,
+          0.08
+        ],
+        "e_init_median_r_squared": 0.9886404556199323,
+        "modulus_features_filtered_description": "Aggregated modulus_features_filtered from tangent modulus analysis",
+        "modulus_features_raw_description": "Aggregated modulus_features_raw from tangent modulus analysis",
+        "ultimate_strength_std_description": "Standard deviation of ultimate strength across tests (MPa)",
+        "ultimate_strength_description": "Ultimate strength (maximum stress) from breakage tests (MPa)",
+        "modulus_features_description": "Aggregated modulus_features from tangent modulus analysis",
+        "stiffness_contrast_ratio_description": "Ratio of densification modulus to effective modulus (E_densif / E_eff)",
+        "safe_operating_range_description": "Safe operating strain range (jamming_strain - yield_strain)",
+        "effective_modulus_strain_description": "Effective modulus strain range: em_start + (em_end - em_start)/2"
+      },
+      "relative_density": null,
+      "test_types": [],
+      "notes": "Auto-generated from sample type: AW6-4x4_100",
+      "custom_properties": {},
+      "unit_cells_x": 4,
+      "unit_cells_y": 4,
+      "total_unit_cells": 16,
+      "modulus_features_filtered": {
+        "yield_stress": 0.0,
+        "yield_stress_std": NaN,
+        "yield_strain": -0.04580798841069804,
+        "yield_strain_std": NaN,
+        "yield_modulus": 0.8102060733317572,
+        "yield_modulus_std": NaN,
+        "plateau_modulus": 7.970103116544588,
+        "plateau_modulus_std": NaN,
+        "plateau_start_strain": 0.0034348214285714,
+        "plateau_start_strain_std": NaN,
+        "plateau_end_strain": 0.2786139880952381,
+        "plateau_end_strain_std": NaN,
+        "jamming_strain": 0.333660119047619,
+        "jamming_strain_std": NaN,
+        "jamming_modulus": 17.725205896277146,
+        "jamming_modulus_std": NaN,
+        "densification_modulus": 452.52574782047134,
+        "densification_modulus_std": NaN
+      },
+      "modulus_features_raw": {
+        "yield_stress": 0.0,
+        "yield_stress_std": NaN,
+        "yield_strain": -0.04580798841069804,
+        "yield_strain_std": NaN,
+        "yield_modulus": 1.8319133900084794,
+        "yield_modulus_std": NaN,
+        "plateau_modulus": 8.08319332888935,
+        "plateau_modulus_std": NaN,
+        "plateau_start_strain": 0.0034348214285714,
+        "plateau_start_strain_std": NaN,
+        "plateau_end_strain": 0.2786139880952381,
+        "plateau_end_strain_std": NaN,
+        "jamming_strain": 0.333660119047619,
+        "jamming_strain_std": NaN,
+        "jamming_modulus": 16.806502353776153,
+        "jamming_modulus_std": NaN,
+        "densification_modulus": 453.1337526859932,
+        "densification_modulus_std": NaN
+      },
+      "ultimate_strength_std": 0.0,
+      "ultimate_strength": 313.49550803785974,
+      "modulus_features": {
+        "yield_stress": 1.030459993487389,
+        "yield_stress_std": 0.0,
+        "yield_strain": 0.0808706624605678,
+        "yield_strain_std": 0.0,
+        "yield_modulus": 13.52106073505051,
+        "yield_modulus_std": 0.0,
+        "plateau_start_strain": 0.0872126182965299,
+        "plateau_start_strain_std": 0.0,
+        "plateau_middle_strain": 0.1823154574132492,
+        "plateau_middle_strain_std": 0.0,
+        "plateau_end_strain": 0.2775242902208202,
+        "plateau_end_strain_std": 0.0,
+        "jamming_strain": 0.6693236593059937,
+        "jamming_strain_std": 0.0,
+        "plateau_modulus": 5.506768713798209,
+        "plateau_modulus_std": 0.0,
+        "densification_strain": 0.7531690851735016,
+        "densification_strain_std": 0.0,
+        "densification_modulus": 2262.2418692947713,
+        "densification_modulus_std": 0.0,
+        "success": 1.0,
+        "success_std": 0.0,
+        "max_strain": 0.8007615141955836,
+        "max_strain_std": 0.0,
+        "effective_modulus": 17.100575781230365,
+        "effective_modulus_std": 0.0,
+        "fabrication_type": "braided"
+      },
+      "stiffness_contrast_ratio": 147.0572366581268,
+      "safe_operating_range": 0.5884529968454258,
+      "effective_modulus_strain": 0.0625,
+      "multicycle_analysis_results": {
+        "cycle_counts": 10,
+        "SEA_dissipation_per_cycle": [
+          0.18679698915128268,
+          0.1382038521244285,
+          0.12507706085616516,
+          0.11749253324096066,
+          0.11310460327009647,
+          0.1094955881910469,
+          0.10642746185436638,
+          0.10460635616556424,
+          0.102948216817073,
+          0.10124907764323571
+        ],
+        "ED_dissipation_per_cycle": [
+          0.31013926026121613,
+          0.22946001784004907,
+          0.2076655908953758,
+          0.19507299079674534,
+          0.18778770551765717,
+          0.18179565354736807,
+          0.17670163979067194,
+          0.17367805587880708,
+          0.17092504517297286,
+          0.1681039624090105
+        ],
+        "sdc_per_cycle": [
+          136.62975161301443,
+          151.4010815789864,
+          156.76273610763636,
+          160.3673302268484,
+          162.54381007190648,
+          164.10572828561064,
+          165.48717513241385,
+          166.0238522672088,
+          166.80305029282198,
+          167.80272610993907
+        ],
+        "secant_modulus_per_cycle": [
+          10.551314833652363,
+          12.716288926810854,
+          12.959342189512702,
+          12.863497119254802,
+          12.892470601924195,
+          12.840542634255863,
+          12.736312559575046,
+          12.618948484280478,
+          12.602012168725114,
+          12.695073747211618
+        ],
+        "recovery_ratio_per_cycle": [
+          96.5323417721519,
+          99.59715189873418,
+          100.0,
+          99.96493670886076,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          99.84550632911393,
+          99.87974683544303
+        ],
+        "recovery_ratio_deformation_per_cycle": [
+          82.86070904591936,
+          97.59396393024954,
+          100.0,
+          99.7850096629231,
+          100.0,
+          100.0,
+          100.0,
+          100.0,
+          99.05029063207618,
+          99.25213338791443
+        ],
+        "deformation_ratio_per_cycle": [
+          20.232215189873408,
+          16.74322784810126,
+          16.30689873417722,
+          16.309240506329107,
+          16.22924050632911,
+          16.220189873417716,
+          16.237151898734183,
+          16.237974683544298,
+          16.26746835443038,
+          16.07949367088608
+        ]
+      },
+      "energy_and_recovery_features": {
+        "strain_SEA_full_percent": [
+          0.160177287066246,
+          0.3203041009463722,
+          0.4804220820189275,
+          0.6406511041009464,
+          0.8007615141955836
+        ],
+        "SEA_full_percent": [
+          0.09098465660884883,
+          0.31796686090690496,
+          0.8401738986903675,
+          3.6038423867259546,
+          19.217581531701985
+        ],
+        "SEA_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_full_key": [
+          0.0801085173501577,
+          0.4003608832807571,
+          0.8007615141955836
+        ],
+        "SEA_full_key": [
+          0.020355340339637172,
+          0.511896915299165,
+          19.217581531701985
+        ],
+        "SEA_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_sampled_percent": [
+          0.1585703470031545,
+          0.317176025236593,
+          0.4836441640378549,
+          0.6421596214511041,
+          0.8007615141955836
+        ],
+        "SEA_sampled_percent": [
+          0.08928776781324017,
+          0.3122698163249901,
+          0.8588258597239933,
+          3.6727951476747625,
+          19.21558120430478
+        ],
+        "SEA_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_sampled_key": [
+          0.0792593059936908,
+          0.4043375394321767,
+          0.8007615141955836
+        ],
+        "SEA_sampled_key": [
+          0.019855677521498544,
+          0.524399077770361,
+          19.21558120430478
+        ],
+        "SEA_sampled_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_full_percent": [
+          0.160177287066246,
+          0.3203041009463722,
+          0.4804220820189275,
+          0.6406511041009464,
+          0.8007615141955836
+        ],
+        "energy_density_full_percent": [
+          0.1505853960586524,
+          0.5262553870927724,
+          1.3905412627575544,
+          5.964588463208063,
+          31.806320253335315
+        ],
+        "energy_density_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_full_key": [
+          0.0801085173501577,
+          0.4003608832807571,
+          0.8007615141955836
+        ],
+        "energy_density_full_key": [
+          0.03368938347627744,
+          0.8472219669182144,
+          31.806320253335315
+        ],
+        "energy_density_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_sampled_percent": [
+          0.1585703470031545,
+          0.317176025236593,
+          0.4836441640378549,
+          0.6421596214511041,
+          0.8007615141955836
+        ],
+        "energy_density_sampled_percent": [
+          0.14777693712856313,
+          0.5168264158056729,
+          1.421411445096034,
+          6.078709670055637,
+          31.80300958421174
+        ],
+        "energy_density_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_sampled_key": [
+          0.0792593059936908,
+          0.4043375394321767,
+          0.8007615141955836
+        ],
+        "energy_density_sampled_key": [
+          0.03286240971861783,
+          0.8679138413230203,
+          31.80300958421174
+        ],
+        "energy_density_sampled_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_full_percent": [
+          0.160177287066246,
+          0.3203041009463722,
+          0.4804220820189275,
+          0.6406511041009464,
+          0.8007615141955836
+        ],
+        "efficiency_full_percent": [
+          0.5156828619272933,
+          0.522368207462136,
+          0.3177178169179008,
+          0.13727676679248235,
+          0.1267006704459432
+        ],
+        "efficiency_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_full_key": [
+          0.0801085173501577,
+          0.4003608832807571,
+          0.8007615141955836
+        ],
+        "efficiency_full_key": [
+          0.40993395137853883,
+          0.4211682175911684,
+          0.1267006704459432
+        ],
+        "efficiency_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_sampled_percent": [
+          0.1585703470031545,
+          0.317176025236593,
+          0.4836441640378549,
+          0.6421596214511041,
+          0.8007615141955836
+        ],
+        "efficiency_sampled_percent": [
+          0.5147258881110638,
+          0.5279745005748403,
+          0.31266373206350323,
+          0.13663786759603577,
+          0.12668748237532576
+        ],
+        "efficiency_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_sampled_key": [
+          0.0792593059936908,
+          0.4043375394321767,
+          0.8007615141955836
+        ],
+        "efficiency_sampled_key": [
+          0.4098953294775112,
+          0.4158170052325419,
+          0.12668748237532576
+        ],
+        "efficiency_sampled_key_std": [
+          null,
+          null,
+          null
+        ]
+      },
+      "cooperative_gain_factor": 2.439887333390649,
+      "friction_features": {
+        "cs": 1152,
+        "cs_density": 2.0528237160443,
+        "psi_firstCycle": 0.000269218107865639,
+        "psi_lastCycle": 0.00014592357848004382,
+        "lambda_value": 1.1885518051653279
+      },
+      "friction_analysis_results": {
+        "stiffness_contrast_ratio": 147.0572366581268,
+        "cooperative_gain_factor": 2.439887333390649,
+        "yield_stress": 1.030459993487389,
+        "plateau_modulus": 5.506768713798209,
+        "SEA_dissipation_firstCycle": 0.18679698915128268,
+        "SEA_dissipation_lastCycle": 0.10124907764323571,
+        "ED_dissipation_firstCycle": 0.31013926026121613,
+        "ED_dissipation_lastCycle": 0.1681039624090105,
+        "sdc_firstCycle": 136.62975161301443,
+        "sdc_lastCycle": 167.80272610993907,
+        "cs": 1152,
+        "cs_density": 2.0528237160443,
+        "total_unit_cells": 16,
+        "psi_firstCycle": 0.000269218107865639,
+        "psi_lastCycle": 0.00014592357848004382,
+        "lambda_value": 1.1885518051653279
+      }
+    },
+    "W6_100": {
+      "sample_id": "W6_100",
+      "material_name": "Nitinol",
+      "architecture_type": "unit_cell",
+      "fabrication_type": "braided",
+      "height": 15.59,
+      "diameter": 5.0,
+      "equivalent_area": 9.424778,
+      "volume": 35.07364,
+      "mass": 0.1855,
+      "num_fibers": 6,
+      "fiber_radius": 0.2,
+      "fiber_gap": 100.0,
+      "braid_angle": null,
+      "effective_modulus": 6.603586014686297,
+      "effective_modulus_std": 1.0191905152444416,
+      "supplementary_info": {
+        "e_init_individual_values": [
+          7.012833488072119,
+          7.034754466969524,
+          6.194338541300473,
+          4.527371071120021
+        ],
+        "e_init_n_samples": 4,
+        "e_init_extraction_method": "roi_linear_fit",
+        "e_init_roi": [
+          0.036,
+          0.04
+        ],
+        "e_init_median_r_squared": 0.9934274325520958,
+        "modulus_features_filtered_description": "Aggregated modulus_features_filtered from tangent modulus analysis",
+        "modulus_features_raw_description": "Aggregated modulus_features_raw from tangent modulus analysis",
+        "ultimate_strength_std_description": "Standard deviation of ultimate strength across tests (MPa)",
+        "ultimate_strength_description": "Ultimate strength (maximum stress) from breakage tests (MPa)",
+        "modulus_features_description": "Aggregated modulus_features from tangent modulus analysis",
+        "stiffness_contrast_ratio_description": "Ratio of densification modulus to effective modulus (E_densif / E_eff)",
+        "safe_operating_range_description": "Safe operating strain range (jamming_strain - yield_strain)",
+        "effective_modulus_strain_description": "Effective modulus strain range: em_start + (em_end - em_start)/2"
+      },
+      "relative_density": null,
+      "test_types": [],
+      "notes": "Auto-generated from sample type: W6_100",
+      "custom_properties": {},
+      "unit_cells_x": 1,
+      "unit_cells_y": 1,
+      "total_unit_cells": 1,
+      "modulus_features_filtered": {
+        "yield_stress": 0.05553583540885955,
+        "yield_stress_std": NaN,
+        "yield_strain": 0.011611776493424647,
+        "yield_strain_std": NaN,
+        "yield_modulus": 5.058025288925349,
+        "yield_modulus_std": NaN,
+        "plateau_modulus": 5.4565101477517475,
+        "plateau_modulus_std": NaN,
+        "plateau_start_strain": 0.00923412443874275,
+        "plateau_start_strain_std": NaN,
+        "plateau_end_strain": 0.2553027581783195,
+        "plateau_end_strain_std": NaN,
+        "jamming_strain": 0.3599358563181526,
+        "jamming_strain_std": NaN,
+        "jamming_modulus": 11.507996132376531,
+        "jamming_modulus_std": NaN,
+        "densification_modulus": 83.37207003379805,
+        "densification_modulus_std": NaN
+      },
+      "modulus_features_raw": {
+        "yield_stress": 0.05553583540885955,
+        "yield_stress_std": NaN,
+        "yield_strain": 0.011611776493424647,
+        "yield_strain_std": NaN,
+        "yield_modulus": 5.025938943111655,
+        "yield_modulus_std": NaN,
+        "plateau_modulus": 5.429756439582707,
+        "plateau_modulus_std": NaN,
+        "plateau_start_strain": 0.00923412443874275,
+        "plateau_start_strain_std": NaN,
+        "plateau_end_strain": 0.2553027581783195,
+        "plateau_end_strain_std": NaN,
+        "jamming_strain": 0.36604618345093004,
+        "jamming_strain_std": NaN,
+        "jamming_modulus": 13.859452211925117,
+        "jamming_modulus_std": NaN,
+        "densification_modulus": 83.23027955811945,
+        "densification_modulus_std": NaN
+      },
+      "ultimate_strength_std": 0.0,
+      "ultimate_strength": 16.33884854513722,
+      "modulus_features": {
+        "yield_stress": 0.3272939971280446,
+        "yield_stress_std": 0.0,
+        "yield_strain": 0.0550295060936497,
+        "yield_strain_std": 0.0,
+        "yield_modulus": 3.3404186025951974,
+        "yield_modulus_std": 0.0,
+        "plateau_start_strain": 0.0553213598460551,
+        "plateau_start_strain_std": 0.0,
+        "plateau_middle_strain": 0.1476876202694034,
+        "plateau_middle_strain_std": 0.0,
+        "plateau_end_strain": 0.2399544579858883,
+        "plateau_end_strain_std": 0.0,
+        "jamming_strain": 0.5177293136626043,
+        "jamming_strain_std": 0.0,
+        "plateau_modulus": 5.934582948754425,
+        "plateau_modulus_std": 0.0,
+        "densification_strain": 0.5844085952533675,
+        "densification_strain_std": 0.0,
+        "densification_modulus": 110.79252662415587,
+        "densification_modulus_std": 0.0,
+        "success": 1.0,
+        "success_std": 0.0,
+        "max_strain": 0.6283008338678641,
+        "max_strain_std": 0.0,
+        "effective_modulus": 7.232842031244307,
+        "effective_modulus_std": 0.0,
+        "fabrication_type": "braided"
+      },
+      "stiffness_contrast_ratio": 16.7776305749262,
+      "safe_operating_range": 0.4626998075689546,
+      "effective_modulus_strain": 0.038,
+      "energy_and_recovery_features": {
+        "strain_SEA_full_percent": [
+          0.1243098139833226,
+          0.2485195638229634,
+          0.372829377806286,
+          0.497047466324567,
+          0.6213534316869788
+        ],
+        "SEA_full_percent": [
+          0.034548267059483384,
+          0.13296215217661822,
+          0.307652509299329,
+          0.667898312877382,
+          1.6293495900239414
+        ],
+        "SEA_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_full_key": [
+          0.0621526619627966,
+          0.3106767158434894,
+          0.6213534316869788
+        ],
+        "SEA_full_key": [
+          0.008699947185328653,
+          0.20705537217301925,
+          1.6293495900239414
+        ],
+        "SEA_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_sampled_percent": [
+          0.1230551635663887,
+          0.2461109685695958,
+          0.3752386144964721,
+          0.4982976266837716,
+          0.6213534316869788
+        ],
+        "SEA_sampled_percent": [
+          0.03387346400275996,
+          0.1304725275469718,
+          0.3122289423901216,
+          0.6738924507611309,
+          1.6286301284917704
+        ],
+        "SEA_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_SEA_sampled_key": [
+          0.0614778704297626,
+          0.3075965362411802,
+          0.6213534316869788
+        ],
+        "SEA_sampled_key": [
+          0.008549436720100138,
+          0.20281263606907757,
+          1.6286301284917704
+        ],
+        "SEA_sampled_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_full_percent": [
+          0.1243098139833226,
+          0.2485195638229634,
+          0.372829377806286,
+          0.497047466324567,
+          0.6213534316869788
+        ],
+        "energy_density_full_percent": [
+          0.043616713400972285,
+          0.16786289380821814,
+          0.3884070741405069,
+          0.8432124610941716,
+          2.05703151407585
+        ],
+        "energy_density_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_full_key": [
+          0.0621526619627966,
+          0.3106767158434894,
+          0.6213534316869788
+        ],
+        "energy_density_full_key": [
+          0.010983564018789584,
+          0.26140456801069084,
+          2.05703151407585
+        ],
+        "energy_density_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_sampled_percent": [
+          0.1230551635663887,
+          0.2461109685695958,
+          0.3752386144964721,
+          0.4982976266837716,
+          0.6213534316869788
+        ],
+        "energy_density_sampled_percent": [
+          0.04276478379545751,
+          0.16471977685360134,
+          0.39418475816084164,
+          0.8507799779745767,
+          2.0561232037574864
+        ],
+        "energy_density_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_energy_density_sampled_key": [
+          0.0614778704297626,
+          0.3075965362411802,
+          0.6213534316869788
+        ],
+        "energy_density_sampled_key": [
+          0.010793546620393994,
+          0.25604817186025686,
+          2.0561232037574864
+        ],
+        "energy_density_sampled_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_full_percent": [
+          0.1243098139833226,
+          0.2485195638229634,
+          0.372829377806286,
+          0.497047466324567,
+          0.6213534316869788
+        ],
+        "efficiency_full_percent": [
+          0.5165646355829483,
+          0.51655806117992,
+          0.4373113699293373,
+          0.28723551542193576,
+          0.20261929359367203
+        ],
+        "efficiency_full_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_full_key": [
+          0.0621526619627966,
+          0.3106767158434894,
+          0.6213534316869788
+        ],
+        "efficiency_full_key": [
+          0.5027108737322011,
+          0.4813080175624452,
+          0.20261929359367203
+        ],
+        "efficiency_full_key_std": [
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_sampled_percent": [
+          0.1230551635663887,
+          0.2461109685695958,
+          0.3752386144964721,
+          0.4982976266837716,
+          0.6213534316869788
+        ],
+        "efficiency_sampled_percent": [
+          0.5165253148747998,
+          0.5171935619513032,
+          0.4355450725244495,
+          0.28486758923671834,
+          0.2025298242813103
+        ],
+        "efficiency_sampled_percent_std": [
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "strain_efficiency_sampled_key": [
+          0.0614778704297626,
+          0.3075965362411802,
+          0.6213534316869788
+        ],
+        "efficiency_sampled_key": [
+          0.5069752645231883,
+          0.48427904636301955,
+          0.2025298242813103
+        ],
+        "efficiency_sampled_key_std": [
+          null,
+          null,
+          null
+        ]
+      },
+      "cooperative_gain_factor": 1.0,
+      "multicycle_analysis_results": {
+        "cycle_counts": 10,
+        "SEA_dissipation_per_cycle": [
+          0.11311554527851835,
+          0.09777051645630555,
+          0.09548100411539984,
+          0.09198844986049014,
+          0.09375388209562155,
+          0.09266533656181614,
+          0.09143699495182406,
+          0.09062959224968137,
+          0.09207438432950578,
+          0.09244770903447515
+        ],
+        "ED_dissipation_per_cycle": [
+          0.14225932255305973,
+          0.12296070714674975,
+          0.12008131091706133,
+          0.11568891373540166,
+          0.11790920267238855,
+          0.11654019764460007,
+          0.11499537862904438,
+          0.11397995178252646,
+          0.11579698888383523,
+          0.11626649923708074
+        ],
+        "sdc_per_cycle": [
+          166.1933142966875,
+          178.30315977092715,
+          178.87847017577772,
+          180.67516330691774,
+          181.59663856924618,
+          182.40205801143955,
+          182.50017188430252,
+          184.7162583071047,
+          183.05104576526938,
+          180.00908955085248
+        ],
+        "secant_modulus_per_cycle": [
+          4.148142409132846,
+          4.612584110315666,
+          4.646346065117694,
+          4.662872989193684,
+          4.642692777005648,
+          4.617178523233134,
+          4.563384270768045,
+          4.612282898228616,
+          4.677317174779211,
+          4.679928815554476
+        ],
+        "recovery_ratio_per_cycle": [
+          97.86338658146965,
+          99.72581469648563,
+          99.80932907348242,
+          99.9152715654952,
+          100.0,
+          99.93431309904153,
+          99.86191693290735,
+          99.94351437699682,
+          100.0,
+          99.50210862619808
+        ],
+        "recovery_ratio_deformation_per_cycle": [
+          89.01478690237228,
+          98.41625452129627,
+          98.88024556544967,
+          99.4969231119441,
+          100.0,
+          99.61282790049525,
+          99.18290953776349,
+          99.66318292139286,
+          100.0,
+          97.04180650255879
+        ],
+        "deformation_ratio_per_cycle": [
+          19.44990415335463,
+          17.31246006389776,
+          17.02792332268371,
+          16.8420447284345,
+          16.75450479233227,
+          16.96581469648562,
+          16.899361022364218,
+          16.77041533546326,
+          16.705175718849848,
+          16.83092651757189
+        ]
+      },
+      "friction_features": {
+        "cs": 36,
+        "cs_density": 1.02641185802215,
+        "psi_firstCycle": 0.003951647848696104,
+        "psi_lastCycle": 0.0032296249788077982,
+        "lambda_value": 0.9742677777777777
+      },
+      "friction_analysis_results": {
+        "stiffness_contrast_ratio": 16.7776305749262,
+        "cooperative_gain_factor": 1.0,
+        "yield_stress": 0.3272939971280446,
+        "plateau_modulus": 5.934582948754425,
+        "SEA_dissipation_firstCycle": 0.11311554527851835,
+        "SEA_dissipation_lastCycle": 0.09244770903447515,
+        "ED_dissipation_firstCycle": 0.14225932255305973,
+        "ED_dissipation_lastCycle": 0.11626649923708074,
+        "sdc_firstCycle": 166.1933142966875,
+        "sdc_lastCycle": 180.00908955085248,
+        "cs": 36,
+        "cs_density": 1.02641185802215,
+        "total_unit_cells": 1,
+        "psi_firstCycle": 0.003951647848696104,
+        "psi_lastCycle": 0.0032296249788077982,
+        "lambda_value": 0.9742677777777777
+      }
+    }
+  },
+  "representative_color_mapping": {
+    "W6_100": "gray",
+    "AW6-2x2_100": "blue",
+    "AW6-3x3_100": "pink",
+    "AW6-4x4_100": "orange",
+    "AL6-4x4": "purple"
+  }
+}

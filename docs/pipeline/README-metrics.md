@@ -13,7 +13,8 @@
 4. [Friction Metrics](#friction-metrics)
 5. [Multicycle Analysis Metrics](#multicycle-analysis-metrics)
 6. [Derived Properties](#derived-properties)
-7. [Summary](#summary)
+7. [Impact Metrics](#impact-metrics)
+8. [Summary](#summary)
 
 ---
 
@@ -32,6 +33,7 @@ This report documents all mechanical metrics extracted from textile metamaterial
 - **Breakage**: Compression to failure (energy absorption)
 - **Cycle**: Single load-unload cycle (recovery behavior)
 - **MultiCycles**: Multiple consecutive cycles (degradation, damping)
+- **Impact**: Impulsive loading (energy dissipation, force/efficiency, kinematics/rebound)
 
 ---
 
@@ -387,6 +389,71 @@ All metrics are stored as arrays where each element represents a cycle.
 
 ---
 
+## Impact Metrics
+
+Impact analyses are organized as a Phase 2 family and are written under **separate** `sample_metadata.json` keys to keep metric groups distinct:
+
+- `impact-energy`: energy dissipation / absorption / recovery metrics
+- `impact-force`: force and efficiency metrics
+- `impact-kinematics`: kinematic and rebound metrics
+
+Impact analyses optionally use instrument channels when present in the Impact CSVs:
+
+- `Calculated energy (J)`
+- `Calculated velocity (m/s)`
+- `Calculated impulse (Ns)`
+
+### 1) Impact Energy Dissipation Metrics
+
+**Source**: `analysis/impact/energy.py`
+**Stored in**: `sample_metadata.json` → `impact-energy`
+
+Metrics are aggregated per **impact energy** with mean/std across replicates when available. Core outputs include:
+
+| Metric | Unit | Description | Has Std |
+|--------|------|-------------|---------|
+| `impact_energy_J` | J | Impact energy levels present for the sample type | - |
+| `U_peak_J` | J | Absorbed energy up to peak force (idx_f_peak) | ✓ |
+| `U_post_peak_J` | J | Additional absorbed energy from peak force to first return to zero force (idx_f_first0) | ✓ |
+| `U_abs_total_J` (alias `U_abs_J`) | J | Total absorbed energy (U_peak + U_post-peak) | ✓ |
+| `U_rec_J` | J | Recovery energy (rebound-only; 0 if no rebound) | ✓ |
+| `U_diss_J` | J | Dissipated energy (U_abs_total − U_rec) | ✓ |
+| `eta` | - | Hysteresis ratio (U_diss / U_abs_total) | ✓ |
+| `SEA_abs_J_g` | J/g | Specific absorbed energy (U_abs_total / mass_g) | ✓ |
+| `U_abs_over_E` | - | Normalized absorbed energy (U_abs_total / E_impact) | ✓ |
+
+Instrument-only and comparison metrics are also stored when `Calculated energy (J)` is present (e.g., `U_abs_total_calc_J`, `U_diss_calc_J`, and deltas vs our integration).
+
+### 2) Impact Force and Efficiency Metrics
+
+**Source**: `analysis/impact/force_and_efficiency.py`
+**Stored in**: `sample_metadata.json` → `impact-force`
+
+| Metric | Unit | Description | Has Std |
+|--------|------|-------------|---------|
+| `F_peak_N_normalized` | N (normalized) | Peak impact force during the primary pulse | ✓ |
+| `F_avg_N_normalized` | N (normalized) | Average force defined as U_abs_total / delta_max | ✓ |
+| `DLE` | - | Dynamic load efficiency (F_avg / F_peak) | ✓ |
+| `phi` | - | Densification strain/ratio (post-peak crush extent) | ✓ |
+
+### 3) Impact Kinematic and Rebound Metrics
+
+**Source**: `analysis/impact/kinematic.py`
+**Stored in**: `sample_metadata.json` → `impact-kinematics`
+
+| Metric | Unit | Description | Has Std |
+|--------|------|-------------|---------|
+| `delta_max_mm` | mm | Maximum crush displacement (idx_delta_max; equals idx_global_max_disp) | ✓ |
+| `delta_res_mm` | mm | Residual displacement at first return-to-zero force after delta_max (idx_f_first0) | ✓ |
+| `delta_reb_mm` | mm | Rebound distance from delta_max to separation (0 if no rebound) | ✓ |
+| `v_impact_m_s` | m/s | Impact velocity at contact onset (force rises rapidly) | ✓ |
+| `v_reb_m_s` | m/s | Maximum rebound velocity magnitude between delta_max and separation | ✓ |
+| `e_energy` | - | Energy-based restitution: sqrt(U_rec / U_abs_total) | ✓ |
+| `e_vel` | - | Velocity-based restitution: |v_reb| / |v_impact| | ✓ |
+| `J_total_Ns` | Ns | Total impulse from instrument channel at idx_f_first0 | ✓ |
+
+---
+
 ## Summary
 
 ### Total Metrics by Category
@@ -397,6 +464,7 @@ All metrics are stored as arrays where each element represents a cycle.
 | **Energy & Recovery** | `energy_and_recovery_features` | 144 | Yes (72 std arrays) |
 | **Friction** | `friction_features` + JSON | 5 derived + 11 referenced | No |
 | **Multicycle** | `multicycle_analysis_results` | 7 base + arrays | Yes (6 with std) |
+| **Impact (Phase 2)** | `impact-energy` / `impact-force` / `impact-kinematics` | per-impact-energy arrays | Yes |
 | **Ashby Derived** | Top-level properties | 5 | Yes (2 with std) |
 | **Geometric** | Top-level properties | 10 | No |
 | **Architectural** | Top-level properties | 11 | No |
@@ -425,6 +493,7 @@ All metrics are stored as arrays where each element represents a cycle.
 | **Breakage** | - Stiffness (20)<br>- Energy & Recovery (144) | `modulus_variation_analysis.py`<br>`absorption_analysis.py` |
 | **Cycle** | Included in Energy & Recovery | `absorption_analysis.py` |
 | **MultiCycles** | - Multicycle behavior (13 total: 7 base + 6 std)<br>- Friction metrics (16 total: 5 derived + 11 referenced) | `multicycle_analysis.py`<br>`friction_analysis.py` |
+| **Impact** | - Energy dissipation<br>- Force/efficiency<br>- Kinematics/rebound | `impact/energy.py`<br>`impact/force_and_efficiency.py`<br>`impact/kinematic.py` |
 
 ### Visualization Outputs
 

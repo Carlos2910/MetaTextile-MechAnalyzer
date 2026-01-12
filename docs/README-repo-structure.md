@@ -19,7 +19,11 @@ This repository is organized as a clean, installable Python project with clear s
 - `tools/`: one-off helper scripts
 - `tests/`: automated tests
 
-For how to run tests (fast vs integration) see: `tests/README-tests.md`.
+## Key analysis modules
+
+- `src/metatextile_mechanalyzer/analysis/impact/`: Impact Phase 2 analyses (energy, force/efficiency, kinematics) and shared per-test helpers.
+
+For how to run tests (fast vs integration) see: [tests/README-tests.md](../tests/README-tests.md).
 
 ## Naming convention
 

@@ -16,6 +16,25 @@ from typing import Tuple
 from .curve_analysis import compute_cumulative_integral
 
 
+def compute_cumulative_energy_from_force_displacement(
+    displacement: np.ndarray,
+    force: np.ndarray,
+) -> np.ndarray:
+    """Compute cumulative energy curve from force-displacement data.
+
+    Returns
+    -------
+    energy_j : np.ndarray
+        Cumulative energy in joules (J) at each sample.
+
+    Notes
+    -----
+    Units: N·mm / 1000 = J
+    """
+    cumulative_energy_n_mm = compute_cumulative_integral(displacement, force)
+    return cumulative_energy_n_mm / 1000.0
+
+
 def compute_SEA(
     displacement: np.ndarray,
     force: np.ndarray,
@@ -216,8 +235,8 @@ def compute_total_energy_from_force_displacement(
     -----
     Units: N·mm / 1000 = J
     """
-    cumulative_energy = compute_cumulative_integral(displacement, force)
-    total_energy = cumulative_energy[-1] / 1000.0  # Convert N·mm to J
+    energy_j = compute_cumulative_energy_from_force_displacement(displacement, force)
+    total_energy = float(energy_j[-1]) if energy_j.size else 0.0
     
     return total_energy
 

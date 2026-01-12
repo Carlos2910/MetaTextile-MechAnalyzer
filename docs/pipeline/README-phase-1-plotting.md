@@ -25,7 +25,7 @@ python scripts/run_plotting.py --config configs/<case>/plot_config.json
 
 Phase 1 is designed to be restartable and to progressively refine the case configuration:
 
-- **Phase 1A — Curve plotting**: generate plots for Breakage/Cycle/MultiCycles to validate signal quality and grouping.
+- **Phase 1A — Curve plotting**: generate plots for Breakage/Cycle/MultiCycles/Impact to validate signal quality and grouping.
 - **Phase 1B — Sample metadata scaffold**: auto-generate `sample_metadata.json` from naming conventions and flag missing critical fields.
 - **Phase 1C — ROI selection + $E_\mathrm{init}$ feedback**: interactively define strain ROI(s) and compute $E_\mathrm{init}$ in real time.
 - **Phase 1D — Analysis config generation**: write an `analysis_config.json` consistent with the dataset layout and metadata.
@@ -74,12 +74,20 @@ Phase 1 reads CSVs from the case `data_folder`:
 - `data_folder/csvs/Breakage/*.csv`
 - `data_folder/csvs/Cycle/*.csv`
 - `data_folder/csvs/MultiCycles/*.csv`
+- `data_folder/csvs/Impact/*.csv`
+
+Impact note:
+
+- Some Impact CSVs are raw instrument exports that contain an extra “units row” and other formatting quirks.
+- Phase 1 will auto-detect those files, clean them into the pipeline’s canonical format, and create a one-time backup copy under `data_folder/csvs/Impact-raw/`.
 
 ## Outputs
 
 ### Plots
 
 - Written under `data_folder/results_analysis_1/`.
+
+For Impact, plots are saved under `data_folder/results_analysis_1/impact/` and curves are ordered by impact energy (from lowest to highest) when that energy token is present in the filename (see the naming guide).
 
 ### Configuration artifacts
 

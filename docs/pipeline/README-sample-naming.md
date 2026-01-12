@@ -1,6 +1,11 @@
 # Sample Naming Convention Guide
 
-## Naming Format: `ABC-D_X-#N`
+## Naming Formats
+
+- **Standard (Breakage/Cycle/MultiCycles, metadata, etc.)**: `ABC-D_X-#N`
+- **Impact tests (dynamic impact)**: `ABC-D_X-EJ-#N`
+
+Where `EJ` is the impact energy token (number + `J`, in Joules), inserted between `X` and `#N`.
 
 ### Components
 
@@ -9,6 +14,7 @@
 - **C**: Optional subinfo (gradient, auxetic, variable gap)
 - **D**: Optional repetitions (architected samples only)
 - **X**: Gap value(s)
+- **EJ**: *(Impact only)* Impact energy, in Joules (e.g., `8J`, `16J`)
 - **N**: Sample number
 
 ---
@@ -128,6 +134,13 @@ Integer following `#` symbol
 | `W6VG_75-125-75-#1` | Variable gap braided, 6 fibers, gap changes 75→125→75, sample #1 |
 | `AW9VG-2x2_100-150-100-#2` | Architected variable gap, 9 fibers, 2x2, gap 100→150→100 |
 
+### Impact Tests (Energy Token)
+
+| Sample ID | Description |
+|-----------|-------------|
+| `AW6-4x4_100-8J-#1` | Impact test of sample type `AW6-4x4_100` using 8 Joules, sample #1 |
+| `AW6-4x4_100-16J-#1` | Impact test of sample type `AW6-4x4_100` using 16 Joules, sample #1 |
+
 ---
 
 ## Extracted Information
@@ -156,8 +169,8 @@ When generating sample metadata, the following defaults are used:
 | `material_name` | "Nitinol" | Predefined |
 | `diameter` | 5.0 mm | Predefined |
 | `fiber_radius` | 0.2 mm | Predefined |
-| `height` | Variable | From results.xlsx |
-| `effective_modulus_initial` | Variable | From results.xlsx (elastic_modulus 1) |
+| `height` | Variable | User-provided / case-dependent |
+| `effective_modulus_initial` | Variable | User-provided / case-dependent |
 
 ---
 
@@ -166,7 +179,7 @@ When generating sample metadata, the following defaults are used:
 Run the parser test:
 
 ```bash
-python3 -m core.sample_name_parser
+python -m metatextile_mechanalyzer.core.sample_name_parser
 ```
 
 This will test all naming patterns and show parsed results.
@@ -175,11 +188,11 @@ This will test all naming patterns and show parsed results.
 
 ## Integration with Analysis System
 
-1. **run_plotting_analysis.py** reads plot_config.json and results.xlsx
-2. **Auto-config generator** parses sample names from Type column
-3. **sample_metadata.json** is generated with extracted properties
-4. **analysis_config.json** is generated for run_analysis.py
-5. **run_analysis.py** uses both configs to perform parameter extraction
+1. Phase 1 (`scripts/run_plotting.py`) reads `plot_config.json` and scans `data_folder/csvs/<TestType>/...`.
+2. The naming parser extracts the sample type + sample number from filenames.
+3. For Impact filenames with an energy token (e.g., `...-8J-#1`), the energy token is treated as test metadata while the underlying sample type remains the part before `-<E>J-#N`.
+4. Phase 1 generates/updates `configs/<case>/sample_metadata.json`, `roi_config.json`, and `analysis_config.json`.
+5. Phase 2 (`scripts/run_analysis.py`) consumes those config artifacts to compute mechanical metrics.
 
 ---
 

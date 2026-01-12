@@ -1,6 +1,8 @@
 # Pre-Data Treatment Folder
 
-This folder contains tools for the initial phase (Phase 0) of data pre-treatment for textile testing data. The main interactive Jupyter notebook `main_pre_data_treatment_analysis.ipynb` allows users to manually preprocess raw test data from Breakage, Cycle, and MultiCycle tests, handling noise and preparing data for further analysis.
+This folder contains tools for the initial phase (Phase 0) of data pre-treatment for textile testing data. The main interactive Jupyter notebook `main_pre_data_treatment_analysis.ipynb` allows users to manually preprocess raw test data from Breakage, Cycle, and MultiCycles tests, handling noise and preparing data for further analysis.
+
+Impact tests are handled by the Phase 1 pipeline (automatic cleaning + plotting) rather than the Phase 0 notebook workflow.
 
 ## Overview
 

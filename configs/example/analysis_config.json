@@ -20,8 +20,12 @@
   "test_types": [
     "Breakage",
     "Cycle",
-    "MultiCycles"
+    "MultiCycles",
+    "Impact"
   ],
+  "impact_energy": {
+    "force_stability_band": 25
+  },
   "generate_diagnostic_plots": true,
   "export_formats": [
     "excel",

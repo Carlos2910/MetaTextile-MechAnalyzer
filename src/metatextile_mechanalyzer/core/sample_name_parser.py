@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
-"""
-Sample naming convention parser for textile architected materials.
+"""Sample naming convention parser for textile architected materials.
 
-Naming Convention: ABC-D_X-#N
+Core Naming Convention: ABC-D_X-#N
 - A: Architecture type (W, L, AW, AL)
 - B: Number of fibers
 - C: Optional subinfo (GZZ, AUXKLL, VG)
 - D: Optional repetitions for architected (PxU)
 - X: Gap value(s)
 - N: Sample number
+
+Impact tests may include an additional energy token before the sample number:
+    ABC-D_X-<E>J-#N
+
+The parser ignores the optional "-<E>J" token so the base sample type (ABC-D_X)
+still parses correctly.
 
 Examples:
   W6_100-#1        -> Single braided unit cell, 6 fibers, 100 gap
@@ -127,6 +132,16 @@ def parse_sample_name(sample_id: str) -> Optional[ParsedSampleName]:
     # Remove trailing test identifiers (e.g., "_ensayo1")
     sample_id_clean = re.sub(r'_ensayo\d+$', '', sample_id)
     sample_id_clean = re.sub(r'_test\d*$', '', sample_id_clean)
+
+    # Impact filenames may include an energy token (e.g., "-8J") before "-#N".
+    # Strip it so the remaining ID matches the core naming convention.
+    sample_id_clean = re.sub(r'-(\d+(?:\.\d+)?)J(?=-#)', '', sample_id_clean)
+
+    # Extract sample number robustly (some regex matches may stop early since patterns are permissive).
+    sample_number_hint = None
+    m_num = re.search(r'-#(\d+)', sample_id_clean)
+    if m_num:
+        sample_number_hint = int(m_num.group(1))
     
     # Main pattern: ABC-D_X-#N
     # Where:
@@ -213,7 +228,7 @@ def parse_sample_name(sample_id: str) -> Optional[ParsedSampleName]:
                 pass  # Skip if cannot convert
     
     # Parse sample number
-    sample_number = int(sample_num) if sample_num else None
+    sample_number = int(sample_num) if sample_num else sample_number_hint
     
     # Create parsed object
     parsed = ParsedSampleName(

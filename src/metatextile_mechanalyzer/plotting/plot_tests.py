@@ -13,6 +13,7 @@ import re
 import sys
 import json
 import shutil
+import csv
 from pathlib import Path
 import pandas as pd
 import numpy as np
@@ -28,8 +29,21 @@ from metatextile_mechanalyzer.pretreatment.utils import GetMultiCycleSections
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
+# Active config directory (set by main()). Used for optional lookups such as
+# sample metadata when cleaning Impact data.
+ACTIVE_CONFIG_DIR: Optional[Path] = None
+_SAMPLE_METADATA_CACHE: Optional[Dict] = None
+
 # Global buffer for extracted heights
 heights_buffer = {}
+
+# Impact cleaning: end-of-contact truncation multiplier.
+# If post-impact bouncing displacement exceeds X * displacement_at_max_force, truncate.
+IMPACT_DISPLACEMENT_CUTOFF_MULTIPLIER = 1.5
+
+# Impact plotting: optionally fade the post-peak (after max force) segment.
+IMPACT_FADE_AFTER_MAX_FORCE = False
+IMPACT_POST_MAX_ALPHA = 0.5
 
 
 def parse_args():
@@ -79,19 +93,25 @@ def parse_filename(fname: str) -> Optional[Dict[str, str]]:
     Returns:
         Dictionary with 'type', 'label', 'full_name' or None if no match
     """
-    # Pattern: anything before -# is the type, number after # before _ or - is label
-    m = re.match(r'^(.+?)-#(\d+)[_-].*\.csv$', fname)
+    # Support optional Impact energy token right before sample number:
+    #   <Type>-<E>J-#<N>...
+    # Examples:
+    #   AW6-4x4_100-8J-#1-...csv  -> type='AW6-4x4_100', energy_j='8', label='1'
+    #   W6_100-#1_test.csv        -> type='W6_100', label='1'
+    # Pattern: anything before -# is type, but allow an optional '-<E>J' segment
+    m = re.match(r'^(.+?)(?:-(\d+(?:\.\d+)?)J)?-#(\d+)[_-].*\.csv$', fname)
     if not m:
-        # Try alternative pattern: Type-#label.csv (no separator after label)
-        m = re.match(r'^(.+?)-#(\d+)\.csv$', fname)
+        # Try alternative pattern: ...-#<N>.csv (no separator after label)
+        m = re.match(r'^(.+?)(?:-(\d+(?:\.\d+)?)J)?-#(\d+)\.csv$', fname)
     
     if not m:
         return None
     
-    type_name, label = m.groups()
+    type_name, energy_j, label = m.groups()
     return {
         'type': type_name.strip(),
         'label': label.strip(),
+        'energy_j': energy_j.strip() if energy_j else None,
         'full_name': fname.replace('.csv', '')
     }
 
@@ -159,29 +179,325 @@ def read_test_data(filepath: Path, config: PlotConfig) -> Optional[pd.DataFrame]
         DataFrame with test data or None if error
     """
     try:
+        # Impact tests need special handling (units row + pre-contact empty columns)
+        if 'Impact' in str(filepath):
+            is_raw_export = _is_raw_impact_export(filepath)
+            df, mutated = _read_and_clean_impact_csv(filepath)
+
+            if mutated:
+                if is_raw_export:
+                    # Create Impact-raw folder if it doesn't exist
+                    impact_raw_dir = filepath.parent.parent / 'Impact-raw'
+                    impact_raw_dir.mkdir(exist_ok=True)
+
+                    # Copy original raw file to Impact-raw
+                    shutil.copy2(filepath, impact_raw_dir / filepath.name)
+
+                # Save treated data back to Impact folder
+                df.to_csv(filepath, index=False)
+                print(f"Cleaned Impact data saved for {filepath.name}")
+
+            return df
+
         df = pd.read_csv(filepath)
-        
+
         # Check if this is a breakage test
         if 'Breakage' in str(filepath):
             df, corrections_made = _correct_breakage_strain(df, config, filepath)
-            
+
             if corrections_made:
                 # Create Breakage-raw folder if it doesn't exist
                 breakage_raw_dir = filepath.parent.parent / 'Breakage-raw'
                 breakage_raw_dir.mkdir(exist_ok=True)
-                
+
                 # Copy original file to Breakage-raw
-                import shutil
                 shutil.copy2(filepath, breakage_raw_dir / filepath.name)
-                
+
                 # Save corrected data to the original location (Breakage folder)
                 df.to_csv(filepath, index=False)
                 print(f"Corrected strain data saved for {filepath.name}")
-        
+
         return df
     except Exception as e:
         warnings.warn(f"Could not read {filepath}: {e}")
         return None
+
+
+def _load_sample_metadata() -> Optional[Dict]:
+    global _SAMPLE_METADATA_CACHE
+    if _SAMPLE_METADATA_CACHE is not None:
+        return _SAMPLE_METADATA_CACHE
+    if ACTIVE_CONFIG_DIR is None:
+        return None
+
+
+def _is_raw_impact_export(filepath: Path) -> bool:
+    """Return True if this Impact CSV appears to be a raw export (has a units row)."""
+    try:
+        with open(filepath, 'r', newline='') as f:
+            reader = csv.reader(f)
+            next(reader, None)  # header
+            units = next(reader, None)
+        return bool(units) and str(units[0]).strip().lower() == 'rows'
+    except Exception:
+        return False
+
+
+def _truncate_impact_end_of_contact(
+    df: pd.DataFrame,
+    force_col: str,
+    disp_col: str,
+    *,
+    displacement_multiplier: float,
+) -> Tuple[pd.DataFrame, bool]:
+    """Apply the dual-trigger truncation described for Impact tests.
+
+    Logic:
+    - Find displacement at max force (d_max).
+    - Find the first post-peak local minimum in force (start of bounce regime).
+    - If displacement after that minimum ever exceeds d_max, then truncate at the
+      first index where displacement exceeds X * d_max.
+    """
+    if df.empty or force_col not in df.columns or disp_col not in df.columns:
+        return df, False
+
+    force = pd.to_numeric(df[force_col], errors='coerce').to_numpy()
+    disp = pd.to_numeric(df[disp_col], errors='coerce').to_numpy()
+
+    if len(force) < 5 or np.all(np.isnan(force)) or np.all(np.isnan(disp)):
+        return df, False
+
+    # Max force index
+    try:
+        t_max = int(np.nanargmax(force))
+    except Exception:
+        return df, False
+
+    if t_max < 0 or t_max >= len(disp):
+        return df, False
+
+    d_max = disp[t_max]
+    if not np.isfinite(d_max) or d_max <= 0:
+        return df, False
+
+    # First post-peak local minimum in force
+    t_min = None
+    for i in range(t_max + 1, len(force) - 1):
+        if not np.isfinite(force[i - 1]) or not np.isfinite(force[i]) or not np.isfinite(force[i + 1]):
+            continue
+        if force[i] <= force[i - 1] and force[i] < force[i + 1]:
+            t_min = i
+            break
+
+    if t_min is None:
+        # If no clear local minimum, don't truncate.
+        return df, False
+
+    post_disp = disp[t_min:]
+    if not np.any(np.isfinite(post_disp)):
+        return df, False
+
+    # If bouncing never goes above d_max, keep full curve.
+    if np.nanmax(post_disp) <= d_max:
+        return df, False
+
+    d_cut = displacement_multiplier * d_max
+    if not np.isfinite(d_cut) or d_cut <= 0:
+        return df, False
+
+    # Truncate at first index where displacement exceeds d_cut.
+    cut_idx = None
+    for i in range(t_min, len(disp)):
+        if np.isfinite(disp[i]) and disp[i] > d_cut:
+            cut_idx = i
+            break
+
+    if cut_idx is None or cut_idx <= 0:
+        return df, False
+
+    return df.iloc[:cut_idx].reset_index(drop=True), True
+    metadata_path = ACTIVE_CONFIG_DIR / 'sample_metadata.json'
+    if not metadata_path.exists():
+        return None
+    try:
+        with open(metadata_path, 'r') as f:
+            _SAMPLE_METADATA_CACHE = json.load(f)
+        return _SAMPLE_METADATA_CACHE
+    except Exception:
+        return None
+
+
+def _read_and_clean_impact_csv(filepath: Path) -> Tuple[pd.DataFrame, bool]:
+    """Clean an Impact dynamic test CSV.
+
+    Input format (as exported):
+      Row 1: column names
+      Row 2: unit labels (Rows, ms, N, ...)
+      Rows 3+: data, with several calculated columns blank until contact starts.
+
+    Cleaning performed:
+    - Remove the units row (row 2) and merge units into the column headers.
+    - Drop all rows before the first row where calculated columns are all present.
+    - Normalize numeric columns so the first contact row becomes 0.
+    - Prepend an all-zeros row (required by downstream code expecting force to start at 0).
+    """
+    # Support both raw exports (with units row) and already-cleaned files.
+    is_raw_export = _is_raw_impact_export(filepath)
+
+    if not is_raw_export:
+        try:
+            df = pd.read_csv(filepath)
+        except Exception:
+            return pd.read_csv(filepath), False
+
+        # Ensure numeric-ish columns are numeric
+        for col in df.columns:
+            converted = pd.to_numeric(df[col], errors='coerce')
+            if converted.notna().any():
+                df[col] = converted
+
+        mutated = False
+    else:
+        with open(filepath, 'r', newline='') as f:
+            reader = csv.reader(f)
+            header = next(reader, None)
+            units = next(reader, None)
+
+        if not header or not units:
+            return pd.read_csv(filepath), False
+
+        def _build_col(name: str, unit: str) -> str:
+            name = (name or '').strip()
+            unit = (unit or '').strip()
+            if not unit:
+                return name
+            # Special-case force/displacement to match existing conventions.
+            if name == 'Force':
+                return 'Force (N normalized)'
+            if name == 'Calculated displacement':
+                return 'Calculated displacement (mm)'
+            return f"{name} ({unit})"
+
+        merged_cols = [_build_col(n, u) for n, u in zip(header, units)]
+
+        # Read data rows (skip header + units row). The export may include a trailing comma,
+        # producing an extra empty field. Parse via csv and truncate/pad to header width.
+        data_rows: List[List[str]] = []
+        num_cols = len(merged_cols)
+        with open(filepath, 'r', newline='') as f:
+            reader = csv.reader(f)
+            next(reader, None)  # header
+            next(reader, None)  # units
+            for row in reader:
+                if row is None:
+                    continue
+                # Normalize row length
+                if len(row) < num_cols:
+                    row = row + [''] * (num_cols - len(row))
+                elif len(row) > num_cols:
+                    row = row[:num_cols]
+                data_rows.append(row)
+
+        df = pd.DataFrame(data_rows, columns=merged_cols)
+
+        # Coerce numeric-ish columns to numeric (leave identifier/text columns intact)
+        for col in df.columns:
+            converted = pd.to_numeric(df[col], errors='coerce')
+            # If conversion produced at least one number, keep it; else keep original.
+            if converted.notna().any():
+                df[col] = converted
+
+        mutated = True
+
+    # Identify the calculated columns that only start once contact begins
+    required_bases = [
+        'Calculated velocity',
+        'Calculated energy',
+        'Calculated displacement',
+        'Calculated impulse',
+    ]
+
+    def _find_col(prefix: str) -> Optional[str]:
+        for col in df.columns:
+            if str(col).startswith(prefix):
+                return col
+        return None
+
+    required_cols: List[str] = []
+    for base in required_bases:
+        col = _find_col(base)
+        if col is None:
+            # If the file is missing expected columns, do not mutate it.
+            return pd.read_csv(filepath), False
+        required_cols.append(col)
+
+    # Drop rows before the first row where all calculated fields are present
+    valid_mask = ~df[required_cols].isna().any(axis=1)
+    if not bool(valid_mask.any()):
+        # Nothing to clean (or malformed); treat as-is.
+        return pd.read_csv(filepath), False
+
+    first_valid_idx = int(valid_mask.idxmax())
+    if first_valid_idx != 0:
+        mutated = True
+    df = df.loc[first_valid_idx:].reset_index(drop=True)
+
+    # Normalize numeric columns so the first contact row is 0
+    numeric_cols: List[str] = []
+    for base in ['Time', 'Force', *required_bases]:
+        col = _find_col(base)
+        if col is not None:
+            numeric_cols.append(col)
+
+    baseline = df.loc[0, numeric_cols]
+    for col in numeric_cols:
+        if baseline[col] != 0:
+            mutated = True
+        df[col] = df[col] - baseline[col]
+
+    # Also normalize Point ID if present
+    if 'Point ID' in df.columns:
+        try:
+            df['Point ID'] = df['Point ID'] - df.loc[0, 'Point ID']
+        except Exception:
+            pass
+
+    # Optionally add Strain (mm/mm) if we can find sample height in metadata
+    disp_col = _find_col('Calculated displacement')
+    if disp_col is not None:
+        info = parse_filename(filepath.name)
+        if info and info.get('type'):
+            md = _load_sample_metadata()
+            height = None
+            if md and isinstance(md, dict):
+                height = md.get('samples', {}).get(info['type'], {}).get('height')
+            if height and isinstance(height, (int, float)) and height > 0:
+                df['Strain (mm/mm)'] = df[disp_col] / float(height)
+
+    # Create canonical alias columns used across the existing pipeline.
+    # Many analysis routines index exact labels like df['(N normalized)'] and df['(mm)'].
+    force_col = _find_col('Force')
+    if force_col is not None:
+        df['(N normalized)'] = df[force_col]
+
+    if disp_col is not None:
+        df['(mm)'] = df[disp_col]
+
+    if 'Strain (mm/mm)' in df.columns:
+        df['(mm/mm)'] = df['Strain (mm/mm)']
+
+    # Apply end-of-contact truncation (dual-trigger) if possible.
+    if force_col is not None and disp_col is not None:
+        df, trimmed = _truncate_impact_end_of_contact(
+            df,
+            force_col=force_col,
+            disp_col=disp_col,
+            displacement_multiplier=IMPACT_DISPLACEMENT_CUTOFF_MULTIPLIER,
+        )
+        if trimmed:
+            mutated = True
+
+    return df, mutated
 
 
 def _correct_breakage_strain(df: pd.DataFrame, config: PlotConfig, filepath: Path) -> Tuple[pd.DataFrame, bool]:
@@ -594,6 +910,104 @@ def plot_multicycles(files_by_type: Dict[str, List[Tuple[Path, Dict]]],
             plot_multicycle_individual(filepath, info, config, palette, out_dir)
 
 
+# =========================================================================
+# Impact Plots
+# =========================================================================
+
+def plot_impact_per_type(files_by_type: Dict[str, List[Tuple[Path, Dict]]],
+                         config: PlotConfig,
+                         out_dir: Path):
+    """Create one plot per type showing all impact tests.
+
+    Plots Force vs Calculated displacement.
+    """
+    col_disp = config.column_mappings['displacement']
+    col_force = config.column_mappings['load']
+
+    # Get types in config order
+    ordered_types = []
+    for group in config.type_groups:
+        for t in group.types:
+            if t in files_by_type and t not in ordered_types:
+                ordered_types.append(t)
+    for t in sorted(files_by_type.keys()):
+        if t not in ordered_types:
+            ordered_types.append(t)
+
+    for type_name in ordered_types:
+        file_list = files_by_type[type_name]
+
+        def _energy_key(item: Tuple[Path, Dict]):
+            _filepath, _info = item
+            if not _info:
+                return (float('inf'), _filepath.name)
+            e = _info.get('energy_j')
+            try:
+                return (float(e), _filepath.name)
+            except Exception:
+                return (float('inf'), _filepath.name)
+
+        # Plot in ascending energy order (lowest -> highest)
+        file_list = sorted(file_list, key=_energy_key)
+        palette = config.get_palette_for_type(type_name, use_representative=False)
+        if palette is None:
+            palette = config.palettes.get('gray', list(config.palettes.values())[0])
+
+        plt.figure(figsize=(7, 5))
+        ax = plt.gca()
+        sns.set_style('white')
+
+        for i, (filepath, info) in enumerate(file_list):
+            df = read_test_data(filepath, config)
+            if df is None:
+                continue
+
+            x_col = next((c for c in df.columns if col_disp in c), None)
+            y_col = next((c for c in df.columns if col_force in c), None)
+            if x_col is None or y_col is None:
+                warnings.warn(f"Missing required columns in {filepath.name}")
+                continue
+
+            x = df[x_col].values
+            y = df[y_col].values
+
+            color = palette.get_tone(i)
+            energy = info.get('energy_j') if info else None
+            label = f"{energy}J" if energy else (info.get('label') if info else filepath.stem)
+            if IMPACT_FADE_AFTER_MAX_FORCE:
+                # Fade the curve segment after the maximum force.
+                # We keep the pre-peak segment at full opacity (alpha=1.0) and
+                # re-plot the post-peak segment with reduced alpha.
+                y_numeric = pd.to_numeric(pd.Series(y), errors='coerce').to_numpy()
+                if np.all(np.isnan(y_numeric)):
+                    ax.plot(x, y, color=color, label=label, linewidth=1.5)
+                else:
+                    max_idx = int(np.nanargmax(y_numeric))
+                    ax.plot(x[: max_idx + 1], y[: max_idx + 1], color=color, label=label, linewidth=1.5)
+                    """if max_idx < len(x) - 1:
+                        ax.plot(
+                            x[max_idx:],
+                            y[max_idx:],
+                            color=color,
+                            linewidth=1.5,
+                            alpha=IMPACT_POST_MAX_ALPHA,
+                            label='_nolegend_',
+                        )"""
+            else:
+                ax.plot(x, y, color=color, label=label, linewidth=1.5)
+
+        ax.set_xlabel('Displacement (mm)')
+        ax.set_ylabel('Force (N)')
+        ax.set_title(f'Impact Tests - {type_name}')
+        ax.legend(loc='best', fontsize='small')
+
+        out_file = out_dir / f'impact_{type_name}.png'
+        plt.tight_layout()
+        plt.savefig(out_file, dpi=200)
+        plt.close()
+        print(f"Saved: {out_file}")
+
+
 
 # ============================================================================
 # Main Orchestration
@@ -672,6 +1086,9 @@ def main():
         print("Use --save-default-config to create a template configuration file")
         return
     
+    # Store active config directory for optional lookups (e.g., metadata in Impact cleaning)
+    global ACTIVE_CONFIG_DIR
+
     # Determine base directory from config
     if config.data_folder:
         base = Path(config.data_folder)
@@ -697,11 +1114,15 @@ def main():
     breakage_dir = csvs_dir / 'Breakage'
     cycle_dir = csvs_dir / 'Cycle'
     multicycles_dir = csvs_dir / 'MultiCycles'
+    impact_dir = csvs_dir / 'Impact'
     xlsx_path = base / 'results.xlsx'
     
     # Output directory - Changed from 'results_images' to 'results_analysis_1'
     output_dir = base / 'results_analysis_1'
     output_dir.mkdir(parents=True, exist_ok=True)
+
+    # Mark config dir now that config_path is finalized
+    ACTIVE_CONFIG_DIR = config_path.parent
     
     # Process Breakage tests
     print("\n" + "="*60)
@@ -765,6 +1186,25 @@ def main():
             plot_multicycles(multicycles_by_type, config, multicycles_out)
     else:
         print(f"No MultiCycles files found in {multicycles_dir}")
+
+    # Process Impact tests
+    print("\n" + "="*60)
+    print("Processing Impact Tests")
+    print("="*60)
+
+    impact_files = find_csv_files(impact_dir)
+    if impact_files:
+        impact_by_type = group_files_by_type(impact_files)
+        impact_by_type = filter_files_by_configured_types(impact_by_type, config)
+        print(f"Found {len(impact_files)} Impact files in {len(impact_by_type)} configured types")
+
+        impact_out = output_dir / 'impact'
+        impact_out.mkdir(exist_ok=True)
+
+        if config.plot_types.get('impact_per_type', True):
+            plot_impact_per_type(impact_by_type, config, impact_out)
+    else:
+        print(f"No Impact files found in {impact_dir}")
     
     # Update sample_metadata.json with extracted heights
     if heights_buffer:

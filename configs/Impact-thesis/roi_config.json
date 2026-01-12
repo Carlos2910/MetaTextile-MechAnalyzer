@@ -1,0 +1,9 @@
+{
+  "mode": "per_type",
+  "roi_boundaries": {
+    "AW6-4x4_100": {
+      "em_start": 0.06,
+      "em_end": 0.065
+    }
+  }
+}

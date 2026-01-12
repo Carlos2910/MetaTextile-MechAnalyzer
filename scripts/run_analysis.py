@@ -82,7 +82,7 @@ def create_parser():
     parser.add_argument(
         '--test-types',
         nargs='+',
-        choices=['Breakage', 'Cycle', 'MultiCycles'],
+        choices=['Breakage', 'Cycle', 'MultiCycles', 'Impact'],
         help='Specific test types to process (default: all)'
     )
     
@@ -163,6 +163,36 @@ def create_parser():
         action='store_true',
         help='Run friction analysis'
     )
+
+    # ===== IMPACT ANALYSIS OPTIONS =====
+    impact_group = parser.add_argument_group(
+        'Impact Analysis',
+        'Options for impact test analyses'
+    )
+
+    impact_group.add_argument(
+        '--impact',
+        action='store_true',
+        help='Run all impact analyses (energy dissipation, force & efficiency, kinematic)'
+    )
+
+    impact_group.add_argument(
+        '--impact-energy',
+        action='store_true',
+        help='Impact: Energy Dissipation Metrics'
+    )
+
+    impact_group.add_argument(
+        '--impact-force-and-efficiency',
+        action='store_true',
+        help='Impact: Force and Structural Efficiency Metrics'
+    )
+
+    impact_group.add_argument(
+        '--impact-kinematic',
+        action='store_true',
+        help='Impact: Kinematic and Rebound Metrics'
+    )
     
     # ===== OUTPUT OPTIONS =====
     output_group = parser.add_argument_group(
@@ -211,14 +241,16 @@ def determine_analyses_to_run(args) -> Dict[str, List[str]]:
     analyses = {
         'stiffness': [],
         'energy': [],
-        'friction': []
+        'friction': [],
+        'impact': []
     }
     
     # Check if running all analyses (no specific flags)
     specific_flags = [
         args.stiffness, args.initial_modulus, args.variation_modulus_analysis, args.ashby, args.load_bearing,
         args.energy, args.energy_absorption, args.multicycle,
-        args.friction
+        args.friction,
+        args.impact, args.impact_energy, args.impact_force_and_efficiency, args.impact_kinematic
     ]
     
     run_all = not any(specific_flags)
@@ -256,6 +288,21 @@ def determine_analyses_to_run(args) -> Dict[str, List[str]]:
     # === FRICTION ===
     if run_all or args.friction:
         analyses['friction'] = ['friction_analysis']
+
+    # === IMPACT ===
+    if run_all or args.impact:
+        analyses['impact'] = [
+            'energy',
+            'force_and_efficiency',
+            'kinematic'
+        ]
+    else:
+        if args.impact_energy:
+            analyses['impact'].append('energy')
+        if args.impact_force_and_efficiency:
+            analyses['impact'].append('force_and_efficiency')
+        if args.impact_kinematic:
+            analyses['impact'].append('kinematic')
     
     return analyses
 
@@ -374,6 +421,36 @@ def run_friction_analyses(
         return {}
 
 
+def run_impact_analyses(
+    analyses: List[str],
+    config_path: Path,
+    args: argparse.Namespace
+):
+    """Run selected impact analyses."""
+    if not analyses:
+        return {}
+
+    print("\n" + "=" * 70)
+    print("IMPACT ANALYSIS")
+    print("=" * 70)
+
+    from metatextile_mechanalyzer.analysis.impact.impact_analysis import run_all_impact_analyses
+
+    try:
+        return run_all_impact_analyses(
+            config_path,
+            analyses=analyses,
+            verbose=args.verbose,
+            no_plots=args.no_plots,
+        )
+    except Exception as e:
+        print(f"⚠️  Impact analysis error: {e}")
+        if args.verbose:
+            import traceback
+            traceback.print_exc()
+        return {}
+
+
 def main():
     # Parse arguments
     parser = create_parser()
@@ -445,6 +522,11 @@ def main():
         all_results['friction'] = run_friction_analyses(
             analyses_to_run['friction'], 
             analysis_config_file, 
+            args
+        )
+        all_results['impact'] = run_impact_analyses(
+            analyses_to_run['impact'],
+            analysis_config_file,
             args
         )
         

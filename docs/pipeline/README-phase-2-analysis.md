@@ -30,6 +30,7 @@ python scripts/run_analysis.py --config configs/<case>
 python scripts/run_analysis.py --config configs/<case> --stiffness
 python scripts/run_analysis.py --config configs/<case> --energy
 python scripts/run_analysis.py --config configs/<case> --friction
+python scripts/run_analysis.py --config configs/<case> --impact
 
 # Narrow the run
 python scripts/run_analysis.py --config configs/<case> --test-types Breakage
@@ -67,6 +68,7 @@ Phase 2 is organized into mechanical “families” that match typical questions
 - **Energy absorption**: how much energy is absorbed/dissipated over the stress–strain response, including normalized measures such as SEA.
 - **Multicycle behavior**: how dissipation, recovery, and stiffness evolve over repeated cycles (conditioning / degradation).
 - **Friction/dissipation proxies**: derived indicators that combine geometric/contact assumptions with measured dissipation (often requiring outputs from other analyses).
+- **Impact (impulsive response)**: energy dissipation, force/efficiency, and kinematic/rebound metrics extracted from Impact tests.
 
 For the definitive list of extracted fields and naming, use: [docs/pipeline/README-metrics.md](docs/pipeline/README-metrics.md)
 
@@ -117,6 +119,19 @@ data/<case>/output/results_analysis_2/
       results.json
       plots/
       diagnostic_plots/
+  impact/
+    energy/
+      results.json
+      plots/
+      diagnostic_plots/
+    force_and_efficiency/
+      results.json
+      plots/
+      diagnostic_plots/
+    kinematic/
+      results.json
+      plots/
+      diagnostic_plots/
 ```
 
 This matches the example output layout under `data/example/output/results_analysis_2/`.
@@ -135,6 +150,15 @@ Typical usage enables one or more groups:
 python scripts/run_analysis.py --config configs/<case> --stiffness
 python scripts/run_analysis.py --config configs/<case> --energy
 python scripts/run_analysis.py --config configs/<case> --friction
+python scripts/run_analysis.py --config configs/<case> --impact
+
+Impact targeted runs:
+
+```bash
+python scripts/run_analysis.py --config configs/<case> --impact-energy
+python scripts/run_analysis.py --config configs/<case> --impact-force-and-efficiency
+python scripts/run_analysis.py --config configs/<case> --impact-kinematic
+```
 ```
 
 Common “targeted” runs (useful during development/debugging):
@@ -239,6 +263,20 @@ Current friction analysis saves a per-sample-type dictionary including both deri
 ### Full tables
 
 For an expanded, table-oriented report (units, descriptions, and examples), see: [docs/pipeline/README-metrics.md](docs/pipeline/README-metrics.md)
+
+### Impact metrics (Impact)
+
+Impact Phase 2 writes results and updates consolidated sample metadata under three separate keys:
+
+- `samples.<sample_type>.impact-energy`
+- `samples.<sample_type>.impact-force`
+- `samples.<sample_type>.impact-kinematics`
+
+Several Impact metrics optionally use instrument channels when present in the CSV:
+
+- `Calculated energy (J)`
+- `Calculated velocity (m/s)`
+- `Calculated impulse (Ns)`
 
 ## Optional report generation
 

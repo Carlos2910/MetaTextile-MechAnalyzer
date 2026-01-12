@@ -1,0 +1,46 @@
+{
+  "data_folder": "data/Impact-thesis/output",
+  "palettes": {},
+  "type_groups": [
+
+    {
+      "types": ["AW6-4x4_100"],
+      "palette_name": "orange",
+      "description": "Woven architected textiles 4x4",
+      "material": "Nitinol"
+    },
+    {
+      "types": ["AW6-8x8_100"],
+      "palette_name": "blue",
+      "description": "Woven architected textiles 8x8",
+      "material": "Nitinol"
+    }
+  ],
+  "representative_color_mapping": {
+    "AW6-4x4_100": "orange",
+    "AW6-8x8_100": "blue"
+  },
+  "column_mappings": {
+    "strain": "(mm/mm)",
+    "load": "(N normalized)",
+    "load_log": "(N normalized log)",
+    "displacement": "(mm)"
+  },
+  "test_types": [
+    "Impact"
+  ],
+  "plot_types": {
+    "breakage_shared_linear": true,
+    "breakage_shared_log": true,
+    "breakage_individual": true,
+    "cycle_per_type": true,
+    "multicycle_individual": true
+  },
+  "font_config": {
+    "family": "Helvetica",
+    "title_size": 14,
+    "label_size": 12,
+    "tick_size": 10,
+    "legend_size": 10
+  }
+}

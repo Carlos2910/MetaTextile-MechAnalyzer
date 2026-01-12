@@ -38,11 +38,8 @@ def test_example_case_phase1_skip_roi_and_phase2_runs(tmp_path: Path):
     temp_data_root.mkdir(parents=True, exist_ok=True)
 
     temp_csvs = temp_data_root / "csvs"
-    try:
-        # Prefer a symlink to keep the integration test fast.
-        temp_csvs.symlink_to(source_csvs, target_is_directory=True)
-    except Exception:
-        shutil.copytree(source_csvs, temp_csvs, dirs_exist_ok=True)
+    # Always copy: Phase 1 may clean/rewrite raw exports (e.g., Impact tests).
+    shutil.copytree(source_csvs, temp_csvs, dirs_exist_ok=True)
 
     temp_config_dir = tmp_path / "configs_example"
     temp_config_dir.mkdir(parents=True, exist_ok=True)

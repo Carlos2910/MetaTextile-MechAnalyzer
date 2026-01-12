@@ -5,6 +5,8 @@ MetaTextile-MechAnalyzer is a Python pipeline to **plot**, **curate**, and **ana
 - **Phase 1**: plotting for QA + interactive ROI selection + case config generation
 - **Phase 2**: mechanical analyses + exports + optional report generation
 
+Phase 1 currently supports Breakage, Cycle, MultiCycles, and Impact datasets.
+
 ## Quick start
 
 Phase 1 (plots + ROI + config artifacts):
@@ -17,6 +19,12 @@ Phase 2 (mechanical analyses):
 
 ```bash
 python scripts/run_analysis.py --config configs/case-1
+```
+
+Impact-only (Phase 2):
+
+```bash
+python scripts/run_analysis.py --config configs/case-1 --impact
 ```
 
 Optional report:
@@ -87,9 +95,28 @@ Outputs are written under the case data folder:
 - **Interactive ROI**: Phase 1 ROI selection uses matplotlib interaction and requires a GUI-capable environment.
 - **Exports**: Phase 2 can export results to Excel/JSON depending on config/flags.
 
+## Impact (Phase 2)
+
+Phase 2 includes three Impact analysis routines:
+
+- **Energy dissipation**: absorbed/recovered/dissipated energy segmentation from Force–Displacement, plus instrument comparisons.
+- **Force & efficiency**: peak/average force and efficiency indicators (e.g., DLE, densification ratio).
+- **Kinematics & rebound**: displacement/velocity/rebound/restition metrics using instrument channels.
+
+Typical usage:
+
+```bash
+python scripts/run_analysis.py --config configs/<case> --impact
+# or run a specific impact routine
+python scripts/run_analysis.py --config configs/<case> --impact-energy
+python scripts/run_analysis.py --config configs/<case> --impact-force-and-efficiency
+python scripts/run_analysis.py --config configs/<case> --impact-kinematic
+```
+
 ## Limitations
 
 - This repository does **not** ship full experimental datasets; you must place your CSVs under `data/<case>/output/csvs/<TestType>/...`. (A small `data/example/` case is included for documentation and integration testing.)
+- Some Impact CSVs may be raw instrument exports; Phase 1 can standardize these files and will save originals under `csvs/Impact-raw/`.
 - ROI-based E_init workflows require `equivalent_area` for each sample type (a manual measurement step).
 - Report generation requires a LaTeX installation (`pdflatex`) and may not work out-of-the-box on all systems.
 - Several routines assume consistent sample naming + CSV column naming (see the naming and configs docs).

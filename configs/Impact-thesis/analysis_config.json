@@ -1,0 +1,42 @@
+{
+  "data_folder": "data/Impact-thesis/output/csvs",
+  "output_folder": "results_analysis_2",
+  "material_config_path": "configs/material_properties.json",
+  "sample_metadata_path": "configs/Impact-thesis/sample_metadata.json",
+  "sample_materials": {
+    "AW6-4x4_100": "Nitinol",
+    "AW6-8x8_100": "Nitinol"
+  },
+  "column_mappings": {
+    "strain": "(mm/mm)",
+    "load": "(N normalized)",
+    "stress": "(N/mm2)",
+    "displacement": "(mm)",
+    "time": "(s)"
+  },
+  "test_types": [
+    "Breakage",
+    "Cycle",
+    "MultiCycles",
+    "Impact"
+  ],
+  "impact_energy": {
+    "force_stability_band": 5
+  },
+  "generate_diagnostic_plots": true,
+  "export_formats": [
+    "excel",
+    "json"
+  ],
+  "plot_format": "jpeg",
+  "plot_dpi": 300,
+  "diagnostic_plot_format": "png",
+  "diagnostic_plot_dpi": 300,
+  "font_config": {
+    "family": "Helvetica",
+    "title_size": 14,
+    "label_size": 14,
+    "legend_size": 12,
+    "tick_size": 12
+  }
+}

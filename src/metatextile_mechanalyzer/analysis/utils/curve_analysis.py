@@ -636,13 +636,20 @@ def compute_cumulative_integral(x: np.ndarray, y: np.ndarray) -> np.ndarray:
     - Distance traveled: ∫v·dt
     - Any cumulative quantity
     """
-    n = len(x)
-    cumulative_area = np.zeros(n)
-    
-    for i in range(1, n):
-        # Integrate from start to current point
-        cumulative_area[i] = np.trapz(y[:i+1], x[:i+1])
-    
+    x = np.asarray(x, dtype=float)
+    y = np.asarray(y, dtype=float)
+
+    n = int(min(x.size, y.size))
+    if n <= 0:
+        return np.array([], dtype=float)
+    if n == 1:
+        return np.array([0.0], dtype=float)
+
+    dx = np.diff(x[:n])
+    avg_y = 0.5 * (y[:n][1:] + y[:n][:-1])
+    cumulative_area = np.empty(n, dtype=float)
+    cumulative_area[0] = 0.0
+    cumulative_area[1:] = np.cumsum(avg_y * dx)
     return cumulative_area
 
 

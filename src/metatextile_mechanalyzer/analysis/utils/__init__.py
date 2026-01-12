@@ -57,6 +57,16 @@ from .plot_utils import (
     create_comparative_XY_plot
 )
 
+from .impact_utils import (
+    ImpactTestId,
+    ImpactAnchorDetectionParams,
+    ImpactAnchors,
+    parse_impact_test_id_from_filename,
+    group_impact_data_by_energy,
+    resolve_force_stability_band,
+    detect_impact_anchors,
+)
+
 __all__ = [
     # Data extraction (TODO: implement)
     # 'extract_roi',
@@ -89,5 +99,13 @@ __all__ = [
     'save_figure',
     # Plotting utilities
     'create_statistical_plots',
-    'create_comparative_XY_plot'
+    'create_comparative_XY_plot',
+    # Impact helpers
+    'ImpactTestId',
+    'ImpactAnchorDetectionParams',
+    'ImpactAnchors',
+    'parse_impact_test_id_from_filename',
+    'group_impact_data_by_energy',
+    'resolve_force_stability_band',
+    'detect_impact_anchors',
 ]

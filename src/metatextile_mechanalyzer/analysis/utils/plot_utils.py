@@ -19,6 +19,82 @@ from metatextile_mechanalyzer.core.palette_database import (
 )
 
 
+def annotate_bar_values(
+    fig: plt.Figure,
+    *,
+    plot_style: Dict,
+    fmt: str = '{:.2f}',
+) -> None:
+    """Add numeric labels to a simple grouped bar plot."""
+
+    if fig is None or not getattr(fig, 'axes', None):
+        return
+
+    ax = fig.axes[0]
+    patches = [p for p in getattr(ax, 'patches', []) if hasattr(p, 'get_height')]
+    if not patches:
+        return
+
+    xticks = getattr(ax, 'get_xticks', lambda: [])()
+    n_groups = max(1, len(xticks))
+    density = float(len(patches)) / float(n_groups)
+
+    rotation = 90 if density > 3.0 else 0
+
+    ylim = ax.get_ylim()
+    y_min, y_max = float(ylim[0]), float(ylim[1])
+    y_range = max(1e-12, (y_max - y_min))
+    base_offset = (0.016 if density > 3.0 else 0.012) * y_range
+
+    patches_sorted = sorted(patches, key=lambda p: float(p.get_x()) + float(p.get_width()) / 2.0)
+
+    base_font = int(max(5, plot_style.get('tick_size', 10) - 2))
+    font_size = int(max(5, min(base_font, 9)))
+    if density > 4.0:
+        font_size = int(max(5, font_size - 1))
+
+    max_label_y = y_max
+    for p in patches_sorted:
+        height = float(p.get_height())
+        if not np.isfinite(height):
+            continue
+
+        x = float(p.get_x()) + float(p.get_width()) / 2.0
+        if height >= 0:
+            y_text = height + base_offset
+            va = 'bottom'
+        else:
+            y_text = height - base_offset
+            va = 'top'
+
+        try:
+            label = fmt.format(height)
+        except Exception:
+            label = str(height)
+
+        ax.text(
+            x,
+            y_text,
+            label,
+            ha='center',
+            va=va,
+            rotation=rotation,
+            fontsize=font_size,
+            fontfamily=plot_style.get('font_family', None),
+            clip_on=True,
+        )
+        max_label_y = max(max_label_y, y_text)
+
+    if max_label_y > y_max:
+        ax.set_ylim(y_min, max_label_y + base_offset)
+
+    try:
+        ax.margins(y=0.12 if density > 3.0 else 0.08)
+        fig.tight_layout()
+    except Exception:
+        pass
+
+
 def create_statistical_plots(
     sample_types: List[str],
     values: np.ndarray,
@@ -883,7 +959,9 @@ def combined_normalized_bar_plot_with_reference(
     plot_style: Optional[Dict[str, Any]] = None,
     add_reference_plot: bool = False,
     reference_y_data_dict: Optional[Dict[str, Dict[str, np.ndarray]]] = None,
-    reference_xlabel: str = 'Actual Value'
+    reference_xlabel: str = 'Actual Value',
+    y_std_data_dict: Optional[Dict[str, Dict[str, np.ndarray]]] = None,
+    category_label_map: Optional[Dict[str, str]] = None,
 ) -> plt.Figure:
     """
     Create grouped bar plot with optional reference panel.
@@ -902,6 +980,9 @@ def combined_normalized_bar_plot_with_reference(
         Dictionary {sample_name: {category_name: y_array}} with Y data.
         Each sample can have multiple categories (bars) per X position.
         Example: {'W6_100': {'loading': array([...]), 'unloading': array([...])}}
+    y_std_data_dict : dict, optional
+        Dictionary {sample_name: {category_name: std_array}} matching y_data_dict.
+        When provided, error bars are drawn per bar.
     sample_colors : dict
         Dictionary {sample_name: color} for sample identification
     xlabel : str
@@ -922,6 +1003,9 @@ def combined_normalized_bar_plot_with_reference(
         Y data for reference plot (similar to y_data_dict)
     reference_xlabel : str, optional
         Label for X-axis of reference plot (default: 'Actual Value')
+    category_label_map : dict, optional
+        Optional mapping from category keys in y_data_dict to display names
+        used in the hatch-pattern legend (e.g., {'ours': 'Ours', 'calc': 'Calculated'}).
         
     Returns
     -------
@@ -1029,33 +1113,68 @@ def combined_normalized_bar_plot_with_reference(
     category_patterns = {cat: patterns[i % len(patterns)] for i, cat in enumerate(categories)}
     
     # Plot bars
-    for s_idx, sample_name in enumerate(sample_names):
-        if sample_name not in y_data_dict:
-            continue
-        
-        color = sample_colors[sample_name]
-        sample_y_data = y_data_dict[sample_name]
-        
-        for c_idx, category in enumerate(categories):
-            if category not in sample_y_data:
+    #
+    # IMPORTANT: Center bars per X label based on available data.
+    # If some samples/categories are missing (or NaN) at a given X position,
+    # the remaining bars are centered on that label.
+    sample_labeled: set[str] = set()
+    for x_idx in range(n_x_positions):
+        bars_at_x: List[Tuple[str, str, float, Optional[float]]] = []
+
+        for sample_name in sample_names:
+            if sample_name not in y_data_dict:
                 continue
-            
-            y_values = sample_y_data[category]
-            
-            # Calculate x position for this specific bar
-            offset = (s_idx * group_width) + (c_idx * bar_width) - (total_width / 2)
-            x_positions_bar = x_norm + offset
-            
-            # Plot bars
+            sample_y_data = y_data_dict[sample_name]
+
+            for category in categories:
+                if category not in sample_y_data:
+                    continue
+
+                y_values = sample_y_data[category]
+                if x_idx >= len(y_values):
+                    continue
+
+                y_val = float(y_values[x_idx])
+                if not np.isfinite(y_val):
+                    continue
+
+                y_std_val: Optional[float] = None
+                if y_std_data_dict is not None:
+                    sample_std_data = y_std_data_dict.get(sample_name, {})
+                    if category in sample_std_data:
+                        std_arr = sample_std_data[category]
+                        if x_idx < len(std_arr):
+                            std_candidate = float(std_arr[x_idx])
+                            y_std_val = std_candidate if np.isfinite(std_candidate) else None
+
+                bars_at_x.append((sample_name, category, y_val, y_std_val))
+
+        k = len(bars_at_x)
+        if k == 0:
+            continue
+
+        # Center group around the X tick
+        x_center = float(x_norm[x_idx])
+        total_group_width = k * bar_width
+        start = x_center - (total_group_width / 2.0) + (bar_width / 2.0)
+        x_positions_bar = start + (np.arange(k) * bar_width)
+
+        for i, (sample_name, category, y_val, y_std_val) in enumerate(bars_at_x):
+            color = sample_colors.get(sample_name, 'C0')
+            label = sample_name if sample_name not in sample_labeled else '_nolegend_'
+            sample_labeled.add(sample_name)
+
             ax_main.bar(
-                x_positions_bar,
-                y_values,
+                x_positions_bar[i],
+                y_val,
                 width=bar_width,
                 color=color,
                 edgecolor='black',
                 linewidth=1,
                 hatch=category_patterns[category],
-                label=f'{sample_name}' if s_idx == 0 or c_idx == 0 else ''
+                yerr=y_std_val,
+                capsize=3 if y_std_val is not None else 0,
+                label=label,
             )
     
     # Main plot formatting
@@ -1081,13 +1200,41 @@ def combined_normalized_bar_plot_with_reference(
     ax_main.tick_params(axis='both', labelsize=plot_style['tick_size'])
     ax_main.grid(axis='y', alpha=0.3, linestyle='--')
     
-    # Create custom legend (samples + categories)
+    # Create custom legend:
+    # - Sample legend encodes color
+    # - Category legend encodes hatch pattern (only when multiple categories exist)
     handles, labels = ax_main.get_legend_handles_labels()
-    # Remove duplicate labels
     by_label = dict(zip(labels, handles))
-    ax_main.legend(by_label.values(), by_label.keys(), 
-                  loc='best', fontsize=plot_style['legend_size'],
-                  framealpha=0.9)
+
+    sample_handles: List[Any] = []
+    sample_labels: List[str] = []
+    for sample_name in sample_names:
+        if sample_name in by_label:
+            sample_handles.append(by_label[sample_name])
+            sample_labels.append(sample_name)
+
+    category_handles: List[Any] = []
+    category_labels: List[str] = []
+    if n_categories > 1:
+        for category in categories:
+            display = category_label_map.get(category, category) if category_label_map else category
+            category_handles.append(
+                patches.Patch(
+                    facecolor='white',
+                    edgecolor='black',
+                    hatch=category_patterns[category],
+                    label=display,
+                )
+            )
+            category_labels.append(display)
+
+    ax_main.legend(
+        sample_handles + category_handles,
+        sample_labels + category_labels,
+        loc='best',
+        fontsize=plot_style['legend_size'],
+        framealpha=0.9,
+    )
     
     if log_scale:
         ax_main.set_yscale('log')
@@ -1111,6 +1258,136 @@ def combined_normalized_bar_plot_with_reference(
         plt.tight_layout()
     except:
         pass  # Ignore tight_layout errors with complex subplot layouts
+    return fig
+
+
+def stacked_bar_plot_with_components(
+    x_labels: List[str],
+    y_data_dict: Dict[str, Dict[str, np.ndarray]],
+    *,
+    sample_colors: Dict[str, str],
+    components_order: List[str],
+    xlabel: str,
+    ylabel: str,
+    title: str,
+    figsize: Tuple[int, int],
+    plot_style: Optional[Dict[str, Any]] = None,
+    component_label_map: Optional[Dict[str, str]] = None,
+    component_hatches: Optional[Dict[str, str]] = None,
+) -> plt.Figure:
+    """Stacked bar plot: stacks multiple components per sample at each X label.
+
+    Intended for showing additive contributions (e.g., U_peak + U_post-peak).
+    The legend encodes:
+    - sample (color)
+    - component (hatch)
+    """
+    if plot_style is None:
+        plot_style = get_default_plot_style()
+
+    fig, ax = plt.subplots(figsize=figsize)
+
+    x_positions = np.arange(len(x_labels), dtype=float)
+    n_x = len(x_labels)
+    sample_names = list(sample_colors.keys())
+    if not sample_names:
+        return fig
+
+    total_width = 0.8
+    bar_width = total_width / max(1, len(sample_names))
+
+    if component_hatches is None:
+        patterns = ['', '///', '\\\\', '|||', '---', '+++', 'xxx', 'ooo', 'OOO', '...']
+        component_hatches = {c: patterns[i % len(patterns)] for i, c in enumerate(components_order)}
+
+    sample_labeled: set[str] = set()
+    for x_idx in range(n_x):
+        stacks_at_x: List[str] = []
+        for sample_name in sample_names:
+            sample_components = y_data_dict.get(sample_name, {})
+            vals = []
+            for comp in components_order:
+                arr = sample_components.get(comp)
+                if arr is None or x_idx >= len(arr):
+                    vals.append(np.nan)
+                else:
+                    vals.append(float(arr[x_idx]))
+            total = np.nansum(vals)
+            if np.isfinite(total) and total != 0.0:
+                stacks_at_x.append(sample_name)
+
+        k = len(stacks_at_x)
+        if k == 0:
+            continue
+
+        x_center = float(x_positions[x_idx])
+        total_group_width = k * bar_width
+        start = x_center - (total_group_width / 2.0) + (bar_width / 2.0)
+        x_pos_bars = start + (np.arange(k) * bar_width)
+
+        for i, sample_name in enumerate(stacks_at_x):
+            color = sample_colors.get(sample_name, 'C0')
+            sample_components = y_data_dict.get(sample_name, {})
+
+            bottom = 0.0
+            for comp in components_order:
+                arr = sample_components.get(comp)
+                if arr is None or x_idx >= len(arr):
+                    continue
+                val = float(arr[x_idx])
+                if not np.isfinite(val) or val == 0.0:
+                    continue
+
+                label = sample_name if sample_name not in sample_labeled else '_nolegend_'
+                ax.bar(
+                    x_pos_bars[i],
+                    val,
+                    width=bar_width,
+                    bottom=bottom,
+                    color=color,
+                    edgecolor='black',
+                    linewidth=1,
+                    hatch=component_hatches.get(comp, ''),
+                    label=label,
+                )
+                sample_labeled.add(sample_name)
+                bottom += val
+
+    ax.set_xticks(x_positions)
+    ax.set_xticklabels(x_labels, fontsize=plot_style['tick_size'])
+    ax.set_xlabel(xlabel, fontsize=plot_style['label_size'], fontfamily=plot_style['font_family'])
+    ax.set_ylabel(ylabel, fontsize=plot_style['label_size'], fontfamily=plot_style['font_family'])
+    ax.set_title(title, fontsize=plot_style['title_size'], fontfamily=plot_style['font_family'])
+    ax.grid(axis='y', alpha=0.3, linestyle='--')
+    ax.tick_params(axis='both', labelsize=plot_style['tick_size'])
+
+    # Legend: sample colors + component hatches
+    handles, labels = ax.get_legend_handles_labels()
+    by_label = dict(zip(labels, handles))
+    sample_handles = [by_label[s] for s in sample_names if s in by_label]
+    sample_labels = [s for s in sample_names if s in by_label]
+
+    component_handles: List[Any] = []
+    component_labels: List[str] = []
+    for comp in components_order:
+        disp = component_label_map.get(comp, comp) if component_label_map else comp
+        component_handles.append(
+            patches.Patch(facecolor='white', edgecolor='black', hatch=component_hatches.get(comp, ''), label=disp)
+        )
+        component_labels.append(disp)
+
+    ax.legend(
+        sample_handles + component_handles,
+        sample_labels + component_labels,
+        loc='best',
+        fontsize=plot_style['legend_size'],
+        framealpha=0.9,
+    )
+
+    try:
+        plt.tight_layout()
+    except Exception:
+        pass
     return fig
 
 

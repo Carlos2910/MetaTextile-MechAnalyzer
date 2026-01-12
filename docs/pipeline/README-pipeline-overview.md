@@ -18,6 +18,13 @@ Phase-specific details live here:
 - `data/` is the **local data database** (datasets + generated outputs; usually not committed).
   - `data/<case>/output/csvs/<TestType>/...` stores the raw/treated CSVs.
 
+Common Phase 1 test-type folders include:
+
+- `Breakage/`
+- `Cycle/`
+- `MultiCycles/`
+- `Impact/`
+
 ## Typical workflow
 
 1. Prepare the dataset under `data/<case>/output/csvs/<TestType>/...`.
@@ -34,6 +41,7 @@ Phase-specific details live here:
    ```bash
    python scripts/run_analysis.py --config configs/<case> --help
    python scripts/run_analysis.py --config configs/<case> --stiffness
+   python scripts/run_analysis.py --config configs/<case> --impact
    ```
 
 6. Optional report:
@@ -46,3 +54,11 @@ Phase-specific details live here:
 
 - Phase 1 outputs: `data/<case>/output/results_analysis_1/`
 - Phase 2 outputs: `data/<case>/output/results_analysis_2/`
+
+Impact note:
+
+- If your `csvs/Impact/` files are raw exports, Phase 1 may rewrite them into a standardized format and save originals to `csvs/Impact-raw/`.
+
+Phase 2 Impact note:
+
+- Phase 2 can run Impact analyses (`--impact` or specific impact flags) and will write results under `data/<case>/output/results_analysis_2/impact/`.
